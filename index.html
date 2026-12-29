@@ -1014,8 +1014,8 @@
                         <div class="col-md-4">
                             <div class="step-card">
                                 <div class="step-num">3</div>
-                                <h5>Download PDF & Send on WhatsApp</h5>
-                                <p>Download your PDF receipt, then send the full order to WhatsApp.</p>
+                                <h5>PDF Receipt & WhatsApp</h5>
+                                <p>Download your PDF receipt, then send the full receipt message to WhatsApp for cashier confirmation.</p>
                             </div>
                         </div>
                     </div>
@@ -1490,7 +1490,7 @@
                     </div>
                     <div class="mt-3 d-flex gap-2 flex-wrap no-print">
                         <button class="btn-primary-x flex-grow-1 justify-content-center" onclick="confirmAndSendToWhatsApp()">
-                            <i class="fab fa-whatsapp"></i> Confirm & Send Full Receipt to WhatsApp
+                            <i class="fab fa-whatsapp"></i> Confirm & Send Receipt to WhatsApp
                         </button>
                         <button class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:50px;">
                             <i class="fas fa-edit"></i> Edit
@@ -1898,15 +1898,11 @@
         }
 
         /* =====================================================
-           DOWNLOAD RECEIPT AS PDF
+           GENERATE PDF RECEIPT (returns jsPDF document)
         ===================================================== */
-        function downloadReceiptPDF() {
-            if (!currentOrder) return;
-
+        function buildReceiptPDF() {
             if (!window.jspdf || !window.jspdf.jsPDF) {
-                showToast('PDF library not loaded — using print to PDF');
-                printReceipt();
-                return;
+                return null;
             }
 
             const { jsPDF } = window.jspdf;
@@ -1921,7 +1917,6 @@
             const left = 18;
             const right = 192;
 
-            // Header
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(16);
             doc.text('NATION NUTRITIONIST NUSH', 105, y, { align: 'center' });
@@ -1938,7 +1933,6 @@
             doc.line(left, y, right, y);
             y += 8;
 
-            // Order details
             doc.setFontSize(10);
             doc.setFont('helvetica', 'bold');
             doc.text('ORDER DETAILS', left, y);
@@ -1967,7 +1961,6 @@
             doc.line(left, y, right, y);
             y += 7;
 
-            // Items
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(10);
             doc.text('ITEMS', left, y);
@@ -2005,7 +1998,6 @@
             doc.setTextColor(0, 0, 0);
             y += 10;
 
-            // Secret code box
             doc.setFillColor(18, 18, 18);
             doc.roundedRect(left, y, right - left, 14, 3, 3, 'F');
             doc.setTextColor(255, 214, 10);
@@ -2022,7 +2014,23 @@
             y += 10;
             doc.text('Thank you for supporting local!', 105, y, { align: 'center' });
 
-            const fileName = `Nush-Receipt-${o.orderNumber}.pdf`;
+            return doc;
+        }
+
+        /* =====================================================
+           DOWNLOAD RECEIPT AS PDF
+        ===================================================== */
+        function downloadReceiptPDF() {
+            if (!currentOrder) return;
+
+            const doc = buildReceiptPDF();
+            if (!doc) {
+                showToast('PDF library not loaded — using print to PDF');
+                printReceipt();
+                return;
+            }
+
+            const fileName = `Nush-Receipt-${currentOrder.orderNumber}.pdf`;
             doc.save(fileName);
             showToast('PDF receipt downloaded!');
         }
@@ -2036,51 +2044,69 @@
         }
 
         /* =====================================================
-           CONFIRM & SEND FULL RECEIPT TO WHATSAPP
+           CONFIRM: AUTO-DOWNLOAD PDF + SEND FULL RECEIPT TO WHATSAPP
         ===================================================== */
         function confirmAndSendToWhatsApp() {
             if (!currentOrder) return;
 
             const o = currentOrder;
+
+            // 1) Auto-generate and download the PDF receipt
+            const doc = buildReceiptPDF();
+            if (doc) {
+                doc.save(`Nush-Receipt-${o.orderNumber}.pdf`);
+            }
+
+            // 2) Build the full receipt message for WhatsApp
             const zoneText = o.fulfilment === 'delivery'
                 ? (o.deliveryFee === 10 ? 'Inside Ka Shikundu / Xifaxani (R10)' : 'Outside Xikundu / Malayi (R15)')
                 : 'Pickup at Ka Shikundu Xifaxani, near Malayi';
 
-            let msg = '*NATION NUTRITIONIST NUSH — ORDER RECEIPT*%0A';
-            msg += 'Ka Shikundu Xifaxani, near Malayi%0A';
-            msg += '--------------------------------%0A';
-            msg += `*ORDER NUMBER:* ${o.orderNumber}%0A`;
-            msg += `*ORDER DATE & TIME:* ${o.orderDateStr}%0A`;
-            msg += `*EST. DELIVERY / PICKUP:* ${o.estStr}%0A`;
-            msg += `*CUSTOMER NAME:* ${o.name}%0A`;
-            msg += `*FULFILMENT:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}%0A`;
-            msg += `*ADDRESS / PICKUP NOTE:* ${o.address}%0A`;
-            msg += `*ZONE:* ${zoneText}%0A`;
-            msg += '--------------------------------%0A';
-            msg += '*ITEMS:*%0A';
+            let msg = '================================%0A';
+            msg += '*NATION NUTRITIONIST NUSH*%0A';
+            msg += 'Ka Shikundu Xifaxani, near Malayi, Limpopo, South Africa%0A';
+            msg += 'Eat Smart. Live Nush.%0A';
+            msg += '================================%0A%0A';
+
+            msg += '*ORDER DETAILS*%0A';
+            msg += `*Order Number:* ${o.orderNumber}%0A`;
+            msg += `*Order Date & Time:* ${o.orderDateStr}%0A`;
+            msg += `*Est. Delivery / Pickup:* ${o.estStr}%0A`;
+            msg += `*Customer:* ${o.name}%0A`;
+            msg += `*Fulfilment:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}%0A`;
+            msg += `*Address / Note:* ${o.address}%0A`;
+            msg += `*Zone:* ${zoneText}%0A%0A`;
+
+            msg += '*ITEMS*%0A';
             o.items.forEach(item => {
                 msg += `• ${item.qty} x ${item.name} = R${item.price * item.qty}%0A`;
             });
-            msg += '--------------------------------%0A';
-            msg += `*SUBTOTAL:* R${o.subtotal}%0A`;
+            msg += '%0A';
+
+            msg += `*Subtotal:* R${o.subtotal}%0A`;
             if (o.fulfilment === 'delivery') {
-                msg += `*DELIVERY FEE:* R${o.deliveryFee}%0A`;
+                msg += `*Delivery Fee:* R${o.deliveryFee}%0A`;
             }
-            msg += `*TOTAL:* R${o.total}%0A`;
-            msg += '--------------------------------%0A';
+            msg += `*TOTAL:* R${o.total}%0A%0A`;
+
+            msg += '================================%0A';
             msg += `*SECRET CODE (PIN):* ${o.pin}%0A`;
-            msg += '--------------------------------%0A';
-            msg += 'Please confirm my order using my Order Number and PIN. Thank you!';
+            msg += '================================%0A%0A';
+
+            msg += 'Keep your secret code safe. The cashier will ask for your *Order Number* and *PIN* to confirm.%0A';
+            msg += 'Thank you for supporting local!';
 
             const modal = bootstrap.Modal.getInstance(document.getElementById('confirmModal'));
             modal.hide();
 
+            // 3) Open WhatsApp with the full receipt message
             window.open(`https://wa.me/27605222169?text=${msg}`, '_blank');
 
+            // 4) Clear cart and close drawer
             cart = [];
             updateCartUI();
             closeCart();
-            showToast(`Order ${o.orderNumber} sent to WhatsApp!`);
+            showToast(`Order ${o.orderNumber} confirmed — PDF downloaded & sent to WhatsApp!`);
         }
 
         /* =====================================================
