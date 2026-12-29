@@ -519,7 +519,6 @@
             border-color:var(--secondary); background:rgba(43,147,72,.08); color:var(--secondary);
         }
 
-        /* Delivery Zone Selector */
         .zone-selector {
             display:none;
             margin-bottom:12px;
@@ -560,9 +559,7 @@
         .checkout-btn:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(37,211,102,.55); }
 
         /* ================= ORDER CONFIRMATION FORM ================= */
-        .order-form-group {
-            margin-bottom:10px;
-        }
+        .order-form-group { margin-bottom:10px; }
         .order-form-group label {
             font-size:.74rem; font-weight:700; color:var(--dark);
             display:block; margin-bottom:4px;
@@ -576,9 +573,7 @@
         }
         .order-form-group input:focus,
         .order-form-group textarea:focus { border-color:var(--primary); }
-        .order-form-group .hint {
-            font-size:.68rem; color:var(--muted); margin-top:3px;
-        }
+        .order-form-group .hint { font-size:.68rem; color:var(--muted); margin-top:3px; }
 
         /* ================= TOAST ================= */
         .toast-container { position:fixed; bottom:24px; left:24px; z-index:3000; }
@@ -1019,8 +1014,8 @@
                         <div class="col-md-4">
                             <div class="step-card">
                                 <div class="step-num">3</div>
-                                <h5>Download & Send on WhatsApp</h5>
-                                <p>Download or print your receipt, then send the order to WhatsApp.</p>
+                                <h5>Download PDF & Send on WhatsApp</h5>
+                                <p>Download your PDF receipt, then send the full order to WhatsApp.</p>
                             </div>
                         </div>
                     </div>
@@ -1399,7 +1394,6 @@
                 </button>
             </div>
 
-            <!-- Zone Selector -->
             <div class="zone-selector" id="zoneSelector">
                 <label><i class="fas fa-map-pin me-1"></i> Select Delivery Zone *</label>
                 <select id="deliveryZone" onchange="updateCartUI()">
@@ -1408,7 +1402,6 @@
                 </select>
             </div>
 
-            <!-- Customer Details -->
             <div class="order-form-group">
                 <label>Full Name *</label>
                 <input type="text" id="orderName" placeholder="e.g., Thabo Mokoena" required>
@@ -1488,8 +1481,8 @@
                         <div class="receipt-box" id="receiptContent"></div>
                     </div>
                     <div class="receipt-actions no-print">
-                        <button class="btn-receipt btn-download" onclick="downloadReceipt()">
-                            <i class="fas fa-download"></i> Download Receipt
+                        <button class="btn-receipt btn-download" onclick="downloadReceiptPDF()">
+                            <i class="fas fa-file-pdf"></i> Download PDF Receipt
                         </button>
                         <button class="btn-receipt btn-print" onclick="printReceipt()">
                             <i class="fas fa-print"></i> Print Receipt
@@ -1497,7 +1490,7 @@
                     </div>
                     <div class="mt-3 d-flex gap-2 flex-wrap no-print">
                         <button class="btn-primary-x flex-grow-1 justify-content-center" onclick="confirmAndSendToWhatsApp()">
-                            <i class="fab fa-whatsapp"></i> Confirm & Send to WhatsApp
+                            <i class="fab fa-whatsapp"></i> Confirm & Send Full Receipt to WhatsApp
                         </button>
                         <button class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:50px;">
                             <i class="fas fa-edit"></i> Edit
@@ -1510,6 +1503,8 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jsPDF for PDF Receipt -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <script>
         /* =====================================================
@@ -1808,10 +1803,8 @@
 
         function getEstimatedDelivery() {
             const now = new Date();
-            // Estimate: 25-35 minutes prep + travel
             const minutes = 30;
-            const est = new Date(now.getTime() + minutes * 60000);
-            return est;
+            return new Date(now.getTime() + minutes * 60000);
         }
 
         /* =====================================================
@@ -1905,60 +1898,133 @@
         }
 
         /* =====================================================
-           DOWNLOAD RECEIPT
+           DOWNLOAD RECEIPT AS PDF
         ===================================================== */
-        function downloadReceipt() {
+        function downloadReceiptPDF() {
             if (!currentOrder) return;
 
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('PDF library not loaded — using print to PDF');
+                printReceipt();
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
             const o = currentOrder;
+
             const zoneText = o.fulfilment === 'delivery'
                 ? (o.deliveryFee === 10 ? 'Inside Ka Shikundu / Xifaxani (R10)' : 'Outside Xikundu / Malayi (R15)')
                 : 'Pickup at Ka Shikundu Xifaxani, near Malayi';
 
-            let itemsText = '';
+            let y = 18;
+            const left = 18;
+            const right = 192;
+
+            // Header
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.text('NATION NUTRITIONIST NUSH', 105, y, { align: 'center' });
+            y += 7;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.text('Ka Shikundu Xifaxani, near Malayi, Limpopo, South Africa', 105, y, { align: 'center' });
+            y += 5;
+            doc.text('Eat Smart. Live Nush.', 105, y, { align: 'center' });
+            y += 8;
+
+            doc.setDrawColor(232, 93, 4);
+            doc.setLineWidth(1);
+            doc.line(left, y, right, y);
+            y += 8;
+
+            // Order details
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'bold');
+            doc.text('ORDER DETAILS', left, y);
+            y += 6;
+
+            doc.setFont('helvetica', 'normal');
+            const addRow = (label, value) => {
+                doc.setFont('helvetica', 'normal');
+                doc.text(label, left, y);
+                doc.setFont('helvetica', 'bold');
+                doc.text(String(value), right, y, { align: 'right' });
+                y += 5.5;
+            };
+
+            addRow('Order Number:', o.orderNumber);
+            addRow('Order Date & Time:', o.orderDateStr);
+            addRow('Est. Delivery / Pickup:', o.estStr);
+            addRow('Customer:', o.name);
+            addRow('Fulfilment:', o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup');
+            addRow('Address / Note:', o.address);
+            addRow('Zone:', zoneText);
+
+            y += 3;
+            doc.setDrawColor(200, 200, 200);
+            doc.setLineWidth(0.3);
+            doc.line(left, y, right, y);
+            y += 7;
+
+            // Items
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.text('ITEMS', left, y);
+            y += 6;
+
+            doc.setFont('helvetica', 'normal');
             o.items.forEach(it => {
-                itemsText += `${it.qty} x ${it.name} = R${it.price * it.qty}\n`;
+                const line = `${it.qty} x ${it.name}`;
+                const amount = `R${it.price * it.qty}`;
+                doc.text(line, left, y);
+                doc.text(amount, right, y, { align: 'right' });
+                y += 5.5;
             });
 
-            const receiptText = `
-========================================
-      NATION NUTRITIONIST NUSH
-   Ka Shikundu Xifaxani, near Malayi
-========================================
-ORDER NUMBER : ${o.orderNumber}
-ORDER DATE   : ${o.orderDateStr}
-EST. DELIVERY: ${o.estStr}
-----------------------------------------
-CUSTOMER     : ${o.name}
-FULFILMENT   : ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}
-ADDRESS/NOTE : ${o.address}
-ZONE         : ${zoneText}
-----------------------------------------
-ITEMS
-${itemsText}
-----------------------------------------
-SUBTOTAL     : R${o.subtotal}
-DELIVERY FEE : R${o.deliveryFee}
-TOTAL        : R${o.total}
-----------------------------------------
-SECRET CODE  : ${o.pin}
-========================================
-Keep your secret code safe.
-Eat Smart. Live Nush.
-========================================
-            `.trim();
+            y += 2;
+            doc.line(left, y, right, y);
+            y += 6;
 
-            const blob = new Blob([receiptText], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Nush-Receipt-${o.orderNumber}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            doc.setFont('helvetica', 'normal');
+            doc.text('Subtotal:', left, y);
+            doc.text(`R${o.subtotal}`, right, y, { align: 'right' });
+            y += 5.5;
 
-            showToast('Receipt downloaded!');
+            if (o.fulfilment === 'delivery') {
+                doc.text('Delivery Fee:', left, y);
+                doc.text(`R${o.deliveryFee}`, right, y, { align: 'right' });
+                y += 5.5;
+            }
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text('TOTAL:', left, y);
+            doc.setTextColor(232, 93, 4);
+            doc.text(`R${o.total}`, right, y, { align: 'right' });
+            doc.setTextColor(0, 0, 0);
+            y += 10;
+
+            // Secret code box
+            doc.setFillColor(18, 18, 18);
+            doc.roundedRect(left, y, right - left, 14, 3, 3, 'F');
+            doc.setTextColor(255, 214, 10);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.text(`SECRET CODE (PIN): ${o.pin}`, 105, y + 9, { align: 'center' });
+            doc.setTextColor(0, 0, 0);
+            y += 20;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.setTextColor(100, 100, 100);
+            doc.text('Keep your secret code safe. The cashier will ask for your order number and PIN to confirm.', 105, y, { align: 'center', maxWidth: 170 });
+            y += 10;
+            doc.text('Thank you for supporting local!', 105, y, { align: 'center' });
+
+            const fileName = `Nush-Receipt-${o.orderNumber}.pdf`;
+            doc.save(fileName);
+            showToast('PDF receipt downloaded!');
         }
 
         /* =====================================================
@@ -1970,41 +2036,47 @@ Eat Smart. Live Nush.
         }
 
         /* =====================================================
-           CONFIRM & SEND TO WHATSAPP
+           CONFIRM & SEND FULL RECEIPT TO WHATSAPP
         ===================================================== */
         function confirmAndSendToWhatsApp() {
             if (!currentOrder) return;
 
             const o = currentOrder;
-            let msg = 'Hello Nush! I would like to place an order.%0A%0A';
+            const zoneText = o.fulfilment === 'delivery'
+                ? (o.deliveryFee === 10 ? 'Inside Ka Shikundu / Xifaxani (R10)' : 'Outside Xikundu / Malayi (R15)')
+                : 'Pickup at Ka Shikundu Xifaxani, near Malayi';
+
+            let msg = '*NATION NUTRITIONIST NUSH — ORDER RECEIPT*%0A';
+            msg += 'Ka Shikundu Xifaxani, near Malayi%0A';
+            msg += '--------------------------------%0A';
             msg += `*ORDER NUMBER:* ${o.orderNumber}%0A`;
             msg += `*ORDER DATE & TIME:* ${o.orderDateStr}%0A`;
             msg += `*EST. DELIVERY / PICKUP:* ${o.estStr}%0A`;
-            msg += `*NAME:* ${o.name}%0A`;
-            msg += `*SECRET CODE (PIN):* ${o.pin}%0A%0A`;
-
-            msg += '*ORDER DETAILS*%0A';
+            msg += `*CUSTOMER NAME:* ${o.name}%0A`;
+            msg += `*FULFILMENT:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}%0A`;
+            msg += `*ADDRESS / PICKUP NOTE:* ${o.address}%0A`;
+            msg += `*ZONE:* ${zoneText}%0A`;
+            msg += '--------------------------------%0A';
+            msg += '*ITEMS:*%0A';
             o.items.forEach(item => {
                 msg += `• ${item.qty} x ${item.name} = R${item.price * item.qty}%0A`;
             });
-
-            msg += `%0A*Subtotal:* R${o.subtotal}%0A`;
+            msg += '--------------------------------%0A';
+            msg += `*SUBTOTAL:* R${o.subtotal}%0A`;
             if (o.fulfilment === 'delivery') {
-                msg += `*Delivery Fee:* R${o.deliveryFee}%0A`;
-            } else {
-                msg += `*Fulfilment:* Pickup%0A`;
+                msg += `*DELIVERY FEE:* R${o.deliveryFee}%0A`;
             }
-            msg += `*TOTAL:* R${o.total}%0A%0A`;
-            msg += `*Fulfilment:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}%0A`;
-            msg += `*Address / Pickup Note:* ${o.address}%0A`;
-            msg += `%0APlease confirm my order. Thank you!`;
+            msg += `*TOTAL:* R${o.total}%0A`;
+            msg += '--------------------------------%0A';
+            msg += `*SECRET CODE (PIN):* ${o.pin}%0A`;
+            msg += '--------------------------------%0A';
+            msg += 'Please confirm my order using my Order Number and PIN. Thank you!';
 
             const modal = bootstrap.Modal.getInstance(document.getElementById('confirmModal'));
             modal.hide();
 
             window.open(`https://wa.me/27605222169?text=${msg}`, '_blank');
 
-            // Clear cart after order
             cart = [];
             updateCartUI();
             closeCart();
@@ -2107,8 +2179,8 @@ Eat Smart. Live Nush.
                 "Our numbers: 069 467 6438 · 060 522 2169 · 067 099 4251. Tap the floating WhatsApp button to chat instantly."
             ],
             order: [
-                "Ordering is easy 🛒<ul class='bot-list'><li>1. Open the <strong>Menu</strong> tab and tap <strong>Add</strong>.</li><li>2. Open <strong>My Order</strong>, choose Pickup or Delivery (R10 in / R15 out).</li><li>3. Enter your <strong>Full Name</strong>, <strong>Address</strong>, and a <strong>4-Digit Secret Code (PIN)</strong>.</li><li>4. Review your receipt, download/print it, then send to WhatsApp!</li></ul>",
-                "Add items to your order bag, choose pickup or delivery, enter your name, address, and secret PIN, then review and send the order to our WhatsApp."
+                "Ordering is easy 🛒<ul class='bot-list'><li>1. Open the <strong>Menu</strong> tab and tap <strong>Add</strong>.</li><li>2. Open <strong>My Order</strong>, choose Pickup or Delivery (R10 in / R15 out).</li><li>3. Enter your <strong>Full Name</strong>, <strong>Address</strong>, and a <strong>4-Digit Secret Code (PIN)</strong>.</li><li>4. Review your receipt, download the PDF, then send the full receipt to WhatsApp!</li></ul>",
+                "Add items to your order bag, choose pickup or delivery, enter your name, address, and secret PIN, then review, download the PDF, and send the full receipt to our WhatsApp."
             ],
             combo: [
                 "Our <strong>Ultimate Holiday Combo</strong> is R65 🎁 — 1 x Ultimate Kota + 1 x Medium Chips + 1 x Cold Drink. Tap the Combo banner on the Menu page to add it!",
