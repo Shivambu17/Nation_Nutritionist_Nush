@@ -457,7 +457,7 @@
         .cart-overlay.open { opacity:1; visibility:visible; }
         .cart-drawer {
             position:fixed; top:0; right:0;
-            width:100%; max-width:430px; height:100%;
+            width:100%; max-width:440px; height:100%;
             background:white; z-index:2001;
             transform:translateX(100%);
             transition:transform .45s cubic-bezier(.77,0,.175,1);
@@ -467,28 +467,28 @@
         .cart-drawer.open { transform:translateX(0); }
         .cart-header {
             background:linear-gradient(135deg, var(--dark), #2a1a0e);
-            color:white; padding:22px 24px;
+            color:white; padding:20px 22px;
             display:flex; align-items:center; justify-content:space-between;
         }
-        .cart-header h4 { color:white; margin:0; font-size:1.15rem; display:flex; align-items:center; gap:10px; }
+        .cart-header h4 { color:white; margin:0; font-size:1.1rem; display:flex; align-items:center; gap:10px; }
         .cart-close {
             background:rgba(255,255,255,.12); border:none; color:white;
-            width:38px; height:38px; border-radius:50%;
+            width:36px; height:36px; border-radius:50%;
             display:flex; align-items:center; justify-content:center;
             cursor:pointer; transition:all .25s; font-size:1rem;
         }
         .cart-close:hover { background:var(--danger); transform:rotate(90deg); }
-        .cart-items { flex:1; overflow-y:auto; padding:20px 24px; }
+        .cart-items { flex:1; overflow-y:auto; padding:18px 22px; }
         .cart-empty { text-align:center; padding:70px 20px; color:var(--muted); }
         .cart-empty i { font-size:3.4rem; color:#ddd; margin-bottom:16px; display:block; }
         .cart-item {
             display:flex; gap:14px; padding:14px 0;
             border-bottom:1px solid #f0f0f0; align-items:center;
         }
-        .cart-item img { width:64px; height:64px; border-radius:12px; object-fit:cover; flex-shrink:0; }
+        .cart-item img { width:60px; height:60px; border-radius:12px; object-fit:cover; flex-shrink:0; }
         .cart-item-info { flex:1; min-width:0; }
-        .cart-item-info h6 { margin:0 0 3px; font-size:.9rem; font-weight:700; }
-        .cart-item-info .unit { font-size:.76rem; color:var(--muted); }
+        .cart-item-info h6 { margin:0 0 3px; font-size:.88rem; font-weight:700; }
+        .cart-item-info .unit { font-size:.74rem; color:var(--muted); }
         .qty-control {
             display:inline-flex; align-items:center; gap:6px;
             background:#f5f5f5; border-radius:50px; padding:4px; margin-top:8px;
@@ -503,40 +503,82 @@
         .qty-control button:hover { background:var(--primary); color:white; }
         .qty-control span { font-weight:800; font-size:.85rem; min-width:20px; text-align:center; }
         .cart-item-right { text-align:right; flex-shrink:0; }
-        .cart-item-right .line-total { font-weight:900; color:var(--primary); font-size:.98rem; }
+        .cart-item-right .line-total { font-weight:900; color:var(--primary); font-size:.95rem; }
         .remove-item { background:none; border:none; color:#ccc; cursor:pointer; font-size:.85rem; margin-top:8px; transition:color .2s; }
         .remove-item:hover { color:var(--danger); }
-        .cart-footer { padding:20px 24px 26px; border-top:1px solid #eee; background:#fff; }
-        .fulfilment-toggle { display:flex; gap:8px; margin-bottom:16px; }
+        .cart-footer { padding:18px 22px 24px; border-top:1px solid #eee; background:#fff; }
+        .fulfilment-toggle { display:flex; gap:8px; margin-bottom:14px; }
         .fulfilment-toggle button {
             flex:1; padding:10px; border-radius:12px;
             border:2px solid #eee; background:white;
-            font-weight:700; font-size:.82rem; cursor:pointer;
+            font-weight:700; font-size:.8rem; cursor:pointer;
             transition:all .25s; color:var(--text);
             display:flex; align-items:center; justify-content:center; gap:6px;
         }
         .fulfilment-toggle button.active {
             border-color:var(--secondary); background:rgba(43,147,72,.08); color:var(--secondary);
         }
+
+        /* Delivery Zone Selector */
+        .zone-selector {
+            display:none;
+            margin-bottom:12px;
+            background:#f8f9fa;
+            padding:10px;
+            border-radius:12px;
+            border:1px dashed var(--secondary);
+        }
+        .zone-selector.show { display:block; }
+        .zone-selector label {
+            font-size:.76rem; font-weight:700; color:var(--dark);
+            display:block; margin-bottom:6px;
+        }
+        .zone-selector select {
+            width:100%; padding:8px 10px; border-radius:8px;
+            border:1.5px solid #ddd; font-size:.82rem;
+            font-family:'Poppins',sans-serif; outline:none;
+        }
+
         .cart-summary-row {
             display:flex; justify-content:space-between;
-            font-size:.9rem; margin-bottom:8px; color:var(--muted);
+            font-size:.88rem; margin-bottom:8px; color:var(--muted);
         }
         .cart-summary-row.total {
-            font-size:1.25rem; font-weight:900; color:var(--dark);
-            margin-top:12px; padding-top:12px; border-top:2px dashed #eee;
+            font-size:1.2rem; font-weight:900; color:var(--dark);
+            margin-top:10px; padding-top:10px; border-top:2px dashed #eee;
         }
         .cart-summary-row.total .amount { color:var(--primary); }
         .checkout-btn {
-            width:100%; margin-top:16px;
+            width:100%; margin-top:14px;
             background:linear-gradient(135deg, #25D366, #128C7E);
-            color:white; border:none; padding:15px;
-            border-radius:14px; font-weight:800; font-size:.98rem;
+            color:white; border:none; padding:14px;
+            border-radius:14px; font-weight:800; font-size:.95rem;
             display:flex; align-items:center; justify-content:center; gap:10px;
             cursor:pointer; transition:all .25s;
             box-shadow:0 8px 22px rgba(37,211,102,.4);
         }
         .checkout-btn:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(37,211,102,.55); }
+
+        /* ================= ORDER CONFIRMATION FORM ================= */
+        .order-form-group {
+            margin-bottom:10px;
+        }
+        .order-form-group label {
+            font-size:.74rem; font-weight:700; color:var(--dark);
+            display:block; margin-bottom:4px;
+        }
+        .order-form-group input,
+        .order-form-group textarea {
+            width:100%; padding:9px 12px; border-radius:10px;
+            border:1.5px solid #e0e0e0; font-size:.82rem;
+            font-family:'Poppins',sans-serif; outline:none;
+            transition:border .2s;
+        }
+        .order-form-group input:focus,
+        .order-form-group textarea:focus { border-color:var(--primary); }
+        .order-form-group .hint {
+            font-size:.68rem; color:var(--muted); margin-top:3px;
+        }
 
         /* ================= TOAST ================= */
         .toast-container { position:fixed; bottom:24px; left:24px; z-index:3000; }
@@ -558,10 +600,53 @@
         .modal-content { border-radius:22px; overflow:hidden; border:none; }
         .modal-header {
             background:linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color:white; border:none; padding:20px 26px;
+            color:white; border:none; padding:18px 24px;
         }
         .modal-header h5 { color:white; }
         .modal-header .btn-close { filter:brightness(0) invert(1); }
+
+        /* Receipt Modal */
+        .receipt-box {
+            background:#f9f9f9;
+            border:2px dashed var(--primary);
+            border-radius:16px;
+            padding:20px;
+            font-size:.86rem;
+        }
+        .receipt-row {
+            display:flex; justify-content:space-between;
+            margin-bottom:7px;
+            border-bottom:1px dotted #ddd;
+            padding-bottom:5px;
+        }
+        .receipt-row:last-child { border-bottom:none; }
+        .receipt-row strong { color:var(--dark); }
+        .receipt-code {
+            background:var(--dark); color:var(--accent);
+            font-family:monospace; font-size:1.1rem;
+            padding:8px 14px; border-radius:10px;
+            text-align:center; letter-spacing:3px;
+            font-weight:800; margin:10px 0;
+        }
+        .receipt-actions {
+            display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;
+        }
+        .btn-receipt {
+            flex:1; padding:11px 14px; border-radius:12px;
+            font-weight:700; font-size:.84rem; cursor:pointer;
+            border:none; display:inline-flex; align-items:center;
+            justify-content:center; gap:8px; transition:all .25s;
+        }
+        .btn-download {
+            background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; box-shadow:0 6px 16px rgba(232,93,4,.35);
+        }
+        .btn-download:hover { transform:translateY(-2px); }
+        .btn-print {
+            background:linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color:white; box-shadow:0 6px 16px rgba(43,147,72,.35);
+        }
+        .btn-print:hover { transform:translateY(-2px); }
 
         /* ================= FLOATING WHATSAPP ================= */
         .whatsapp-float {
@@ -752,6 +837,17 @@
         }
         .developer { color:var(--accent); font-weight:600; margin-top:4px; }
 
+        /* ================= PRINT STYLES ================= */
+        @media print {
+            body * { visibility:hidden; }
+            #receiptPrintArea, #receiptPrintArea * { visibility:visible; }
+            #receiptPrintArea {
+                position:absolute; left:0; top:0; width:100%;
+                background:white; padding:30px;
+            }
+            .no-print { display:none !important; }
+        }
+
         /* ================= RESPONSIVE ================= */
         @media (max-width: 991px) {
             .brand-text .main { font-size:1.2rem; }
@@ -830,7 +926,9 @@
                             </h1>
                             <p class="hero-sub">
                                 Fresh, stacked, and loaded daily in Ka Shikundu Xifaxani. Order online,
-                                pick up, or get it delivered to your door for just <strong style="color:var(--accent)">R10</strong>.
+                                pick up, or get it delivered to your door.
+                                <strong style="color:var(--accent)">R10</strong> inside Xikundu ·
+                                <strong style="color:var(--accent)">R15</strong> outside.
                             </p>
                             <div class="hero-actions">
                                 <a href="#" class="btn-primary-x" onclick="navigateTo('menu'); return false;">
@@ -843,8 +941,8 @@
                             </div>
                             <div class="hero-stats">
                                 <div class="stat-item"><span class="stat-num">R20</span><span class="stat-label">Starting Price</span></div>
-                                <div class="stat-item"><span class="stat-num">R10</span><span class="stat-label">Delivery Flat</span></div>
-                                <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Fresh Daily</span></div>
+                                <div class="stat-item"><span class="stat-num">R10</span><span class="stat-label">Delivery In Xikundu</span></div>
+                                <div class="stat-item"><span class="stat-num">R15</span><span class="stat-label">Delivery Outside</span></div>
                                 <div class="stat-item"><span class="stat-num">7 Days</span><span class="stat-label">Open Weekly</span></div>
                             </div>
                         </div>
@@ -870,8 +968,8 @@
                         <div class="col-md-6 col-lg-3">
                             <div class="feature-card">
                                 <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
-                                <h4>R10 Flat Delivery</h4>
-                                <p>Hot, fresh, and at your door for one flat fee.</p>
+                                <h4>R10 / R15 Delivery</h4>
+                                <p>R10 inside Ka Shikundu Xifaxani, R15 outside.</p>
                             </div>
                         </div>
                         <div class="col-md-6 col-lg-3">
@@ -883,9 +981,9 @@
                         </div>
                         <div class="col-md-6 col-lg-3">
                             <div class="feature-card">
-                                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-                                <h4>Fast WhatsApp Ordering</h4>
-                                <p>Build your order and send it straight to our WhatsApp.</p>
+                                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                                <h4>Order Confirmation & PIN</h4>
+                                <p>Every order gets an order number, date, and secret code.</p>
                             </div>
                         </div>
                     </div>
@@ -914,15 +1012,15 @@
                         <div class="col-md-4">
                             <div class="step-card">
                                 <div class="step-num">2</div>
-                                <h5>Choose Pickup or Delivery</h5>
-                                <p>Collect in Ka Shikundu Xifaxani for free, or get it delivered for R10.</p>
+                                <h5>Enter Name & Secret Code</h5>
+                                <p>Add your full name, delivery address, and a secret PIN to confirm your order.</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="step-card">
                                 <div class="step-num">3</div>
-                                <h5>Send Order on WhatsApp</h5>
-                                <p>We receive your full order, confirm, and start stacking fresh.</p>
+                                <h5>Download & Send on WhatsApp</h5>
+                                <p>Download or print your receipt, then send the order to WhatsApp.</p>
                             </div>
                         </div>
                     </div>
@@ -1028,8 +1126,8 @@
                                 <div class="loc-row">
                                     <div class="loc-icon"><i class="fas fa-truck"></i></div>
                                     <div>
-                                        <h6>Delivery Zone</h6>
-                                        <p>Local delivery available — flat R10 transport fee.</p>
+                                        <h6>Delivery Zones</h6>
+                                        <p><strong>R10</strong> inside Ka Shikundu / Xifaxani · <strong>R15</strong> outside area</p>
                                     </div>
                                 </div>
                                 <div class="d-flex gap-2 mt-3 flex-wrap">
@@ -1143,7 +1241,7 @@
                             </div>
                             <div class="loc-row">
                                 <div class="loc-icon"><i class="fas fa-truck"></i></div>
-                                <div><h6>Delivery</h6><p>Available locally for a flat R10 transport fee.</p></div>
+                                <div><h6>Delivery</h6><p>R10 inside Xikundu · R15 outside area</p></div>
                             </div>
                             <a href="https://wa.me/27605222169?text=Hello%20Nush!%20I%20have%20a%20question."
                                target="_blank" class="btn-primary-x mt-3 w-100 justify-content-center">
@@ -1226,9 +1324,9 @@
                     <h5>Order Info</h5>
                     <ul class="list-unstyled">
                         <li><i class="fas fa-check me-2 text-green"></i> Takeaway Available</li>
-                        <li><i class="fas fa-check me-2 text-green"></i> Delivery: R10 Flat</li>
+                        <li><i class="fas fa-check me-2 text-green"></i> Delivery: R10 In · R15 Out</li>
                         <li><i class="fas fa-check me-2 text-green"></i> Holiday Orders Welcome</li>
-                        <li><i class="fas fa-check me-2 text-green"></i> Open Daily</li>
+                        <li><i class="fas fa-check me-2 text-green"></i> Order Confirmation & PIN</li>
                     </ul>
                 </div>
             </div>
@@ -1297,23 +1395,48 @@
                     <i class="fas fa-store"></i> Pickup
                 </button>
                 <button id="btnDelivery" onclick="setFulfilment('delivery')">
-                    <i class="fas fa-truck"></i> Delivery (R10)
+                    <i class="fas fa-truck"></i> Delivery
                 </button>
             </div>
+
+            <!-- Zone Selector -->
+            <div class="zone-selector" id="zoneSelector">
+                <label><i class="fas fa-map-pin me-1"></i> Select Delivery Zone *</label>
+                <select id="deliveryZone" onchange="updateCartUI()">
+                    <option value="10">Inside Ka Shikundu / Xifaxani — R10</option>
+                    <option value="15">Outside Xikundu / Malayi — R15</option>
+                </select>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="order-form-group">
+                <label>Full Name *</label>
+                <input type="text" id="orderName" placeholder="e.g., Thabo Mokoena" required>
+            </div>
+            <div class="order-form-group">
+                <label>Delivery Address / Pickup Note *</label>
+                <textarea id="orderAddress" rows="2" placeholder="House number, street, landmark or pickup note" required></textarea>
+            </div>
+            <div class="order-form-group">
+                <label>Secret 4-Digit Code (PIN) *</label>
+                <input type="password" id="orderPin" maxlength="4" inputmode="numeric" placeholder="e.g., 1234" required>
+                <div class="hint">You'll need this code to confirm your order.</div>
+            </div>
+
             <div class="cart-summary-row">
                 <span>Subtotal</span>
                 <span id="subtotalAmount">R0</span>
             </div>
             <div class="cart-summary-row" id="deliveryRow" style="display:none;">
                 <span>Delivery / Transport</span>
-                <span>R10</span>
+                <span id="deliveryAmount">R0</span>
             </div>
             <div class="cart-summary-row total">
                 <span>Total</span>
                 <span class="amount" id="totalAmount">R0</span>
             </div>
-            <button class="checkout-btn" id="checkoutBtn" onclick="checkoutWhatsApp()">
-                <i class="fab fa-whatsapp"></i> Send Order via WhatsApp
+            <button class="checkout-btn" id="checkoutBtn" onclick="prepareOrderConfirmation()">
+                <i class="fas fa-receipt"></i> Review & Confirm Order
             </button>
         </div>
     </aside>
@@ -1321,7 +1444,7 @@
     <!-- ================= TOAST CONTAINER ================= -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- ================= MENU MODAL ================= -->
+    <!-- ================= MENU ITEM MODAL ================= -->
     <div class="modal fade" id="itemModal" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
@@ -1346,6 +1469,39 @@
                                 <i class="fas fa-cart-plus"></i> Add to Order
                             </button>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ORDER CONFIRMATION MODAL ================= -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-receipt me-2"></i> Order Confirmation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="receiptPrintArea">
+                        <div class="receipt-box" id="receiptContent"></div>
+                    </div>
+                    <div class="receipt-actions no-print">
+                        <button class="btn-receipt btn-download" onclick="downloadReceipt()">
+                            <i class="fas fa-download"></i> Download Receipt
+                        </button>
+                        <button class="btn-receipt btn-print" onclick="printReceipt()">
+                            <i class="fas fa-print"></i> Print Receipt
+                        </button>
+                    </div>
+                    <div class="mt-3 d-flex gap-2 flex-wrap no-print">
+                        <button class="btn-primary-x flex-grow-1 justify-content-center" onclick="confirmAndSendToWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Confirm & Send to WhatsApp
+                        </button>
+                        <button class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:50px;">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1394,9 +1550,9 @@
 
         let cart = [];
         let fulfilment = 'pickup';
-        const DELIVERY_FEE = 10;
         let activeFilter = 'all';
         let searchTerm = '';
+        let currentOrder = null;
 
         /* =====================================================
            PAGE NAVIGATION
@@ -1408,7 +1564,6 @@
             const target = document.getElementById('page-' + pageId);
             if (target) {
                 target.classList.add('active');
-                // restart animation
                 target.style.animation = 'none';
                 void target.offsetWidth;
                 target.style.animation = '';
@@ -1418,7 +1573,6 @@
                 l.classList.toggle('active', l.dataset.page === pageId);
             });
 
-            // close mobile menu
             const nav = document.getElementById('navMenu');
             if (nav.classList.contains('show')) {
                 bootstrap.Collapse.getInstance(nav)?.hide();
@@ -1541,9 +1695,14 @@
             return cart.reduce((sum, c) => sum + c.price * c.qty, 0);
         }
 
+        function getDeliveryFee() {
+            if (fulfilment !== 'delivery') return 0;
+            const zone = document.getElementById('deliveryZone');
+            return zone ? Number(zone.value) : 10;
+        }
+
         function getTotal() {
-            const sub = getSubtotal();
-            return fulfilment === 'delivery' ? sub + DELIVERY_FEE : sub;
+            return getSubtotal() + getDeliveryFee();
         }
 
         function updateCartUI(bump = false) {
@@ -1597,7 +1756,14 @@
             });
 
             document.getElementById('subtotalAmount').textContent = `R${getSubtotal()}`;
-            document.getElementById('deliveryRow').style.display = fulfilment === 'delivery' ? 'flex' : 'none';
+            const deliveryRow = document.getElementById('deliveryRow');
+            const deliveryAmount = document.getElementById('deliveryAmount');
+            if (fulfilment === 'delivery') {
+                deliveryRow.style.display = 'flex';
+                deliveryAmount.textContent = `R${getDeliveryFee()}`;
+            } else {
+                deliveryRow.style.display = 'none';
+            }
             document.getElementById('totalAmount').textContent = `R${getTotal()}`;
         }
 
@@ -1605,6 +1771,7 @@
             fulfilment = mode;
             document.getElementById('btnPickup').classList.toggle('active', mode === 'pickup');
             document.getElementById('btnDelivery').classList.toggle('active', mode === 'delivery');
+            document.getElementById('zoneSelector').classList.toggle('show', mode === 'delivery');
             updateCartUI();
         }
 
@@ -1621,25 +1788,227 @@
         }
 
         /* =====================================================
-           WHATSAPP CHECKOUT
+           ORDER NUMBER, DATE, TIME & DELIVERY TIME
         ===================================================== */
-        function checkoutWhatsApp() {
-            if (cart.length === 0) return;
+        function generateOrderNumber() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `NUSH-${y}${m}${d}-${rand}`;
+        }
 
+        function formatDateTime(date) {
+            return date.toLocaleString('en-ZA', {
+                year: 'numeric', month: 'short', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', hour12: false
+            });
+        }
+
+        function getEstimatedDelivery() {
+            const now = new Date();
+            // Estimate: 25-35 minutes prep + travel
+            const minutes = 30;
+            const est = new Date(now.getTime() + minutes * 60000);
+            return est;
+        }
+
+        /* =====================================================
+           PREPARE ORDER CONFIRMATION
+        ===================================================== */
+        function prepareOrderConfirmation() {
+            if (cart.length === 0) {
+                showToast('Your order is empty');
+                return;
+            }
+
+            const name = document.getElementById('orderName').value.trim();
+            const address = document.getElementById('orderAddress').value.trim();
+            const pin = document.getElementById('orderPin').value.trim();
+
+            if (!name) {
+                showToast('Please enter your full name');
+                document.getElementById('orderName').focus();
+                return;
+            }
+            if (!address) {
+                showToast('Please enter your delivery address / pickup note');
+                document.getElementById('orderAddress').focus();
+                return;
+            }
+            if (!/^\d{4}$/.test(pin)) {
+                showToast('Please enter a 4-digit secret code (PIN)');
+                document.getElementById('orderPin').focus();
+                return;
+            }
+
+            const now = new Date();
+            const est = getEstimatedDelivery();
+            const orderNumber = generateOrderNumber();
+            const orderDateStr = formatDateTime(now);
+            const estStr = formatDateTime(est);
+            const subtotal = getSubtotal();
+            const deliveryFee = getDeliveryFee();
+            const total = getTotal();
+
+            currentOrder = {
+                orderNumber,
+                orderDateStr,
+                estStr,
+                name,
+                address,
+                pin,
+                fulfilment,
+                deliveryFee,
+                subtotal,
+                total,
+                items: cart.map(c => ({ ...c }))
+            };
+
+            const zoneText = fulfilment === 'delivery'
+                ? (Number(document.getElementById('deliveryZone').value) === 10
+                    ? 'Inside Ka Shikundu / Xifaxani (R10)'
+                    : 'Outside Xikundu / Malayi (R15)')
+                : 'Pickup at Ka Shikundu Xifaxani, near Malayi';
+
+            let itemsHtml = '';
+            currentOrder.items.forEach(it => {
+                itemsHtml += `<div class="receipt-row"><span>${it.qty} x ${it.name}</span><strong>R${it.price * it.qty}</strong></div>`;
+            });
+
+            document.getElementById('receiptContent').innerHTML = `
+                <div style="text-align:center; margin-bottom:12px;">
+                    <div style="font-weight:900; font-size:1.1rem; color:var(--dark);">NATION NUTRITIONIST NUSH</div>
+                    <div style="font-size:.74rem; color:var(--muted);">Ka Shikundu Xifaxani, near Malayi</div>
+                </div>
+                <div class="receipt-row"><span>Order Number</span><strong>${orderNumber}</strong></div>
+                <div class="receipt-row"><span>Order Date & Time</span><strong>${orderDateStr}</strong></div>
+                <div class="receipt-row"><span>Est. Delivery / Pickup</span><strong>${estStr}</strong></div>
+                <div class="receipt-row"><span>Customer</span><strong>${name}</strong></div>
+                <div class="receipt-row"><span>Fulfilment</span><strong>${fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}</strong></div>
+                <div class="receipt-row"><span>Address / Note</span><strong>${address}</strong></div>
+                <div class="receipt-row"><span>Zone</span><strong>${zoneText}</strong></div>
+                <hr>
+                ${itemsHtml}
+                <div class="receipt-row"><span>Subtotal</span><strong>R${subtotal}</strong></div>
+                ${fulfilment === 'delivery' ? `<div class="receipt-row"><span>Delivery Fee</span><strong>R${deliveryFee}</strong></div>` : ''}
+                <div class="receipt-row"><span>Total</span><strong style="color:var(--primary); font-size:1.05rem;">R${total}</strong></div>
+                <div class="receipt-code">${pin}</div>
+                <p style="font-size:.74rem; color:var(--muted); text-align:center; margin:0;">
+                    Keep your secret code safe. You'll use it to confirm your order.
+                </p>
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            modal.show();
+        }
+
+        /* =====================================================
+           DOWNLOAD RECEIPT
+        ===================================================== */
+        function downloadReceipt() {
+            if (!currentOrder) return;
+
+            const o = currentOrder;
+            const zoneText = o.fulfilment === 'delivery'
+                ? (o.deliveryFee === 10 ? 'Inside Ka Shikundu / Xifaxani (R10)' : 'Outside Xikundu / Malayi (R15)')
+                : 'Pickup at Ka Shikundu Xifaxani, near Malayi';
+
+            let itemsText = '';
+            o.items.forEach(it => {
+                itemsText += `${it.qty} x ${it.name} = R${it.price * it.qty}\n`;
+            });
+
+            const receiptText = `
+========================================
+      NATION NUTRITIONIST NUSH
+   Ka Shikundu Xifaxani, near Malayi
+========================================
+ORDER NUMBER : ${o.orderNumber}
+ORDER DATE   : ${o.orderDateStr}
+EST. DELIVERY: ${o.estStr}
+----------------------------------------
+CUSTOMER     : ${o.name}
+FULFILMENT   : ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}
+ADDRESS/NOTE : ${o.address}
+ZONE         : ${zoneText}
+----------------------------------------
+ITEMS
+${itemsText}
+----------------------------------------
+SUBTOTAL     : R${o.subtotal}
+DELIVERY FEE : R${o.deliveryFee}
+TOTAL        : R${o.total}
+----------------------------------------
+SECRET CODE  : ${o.pin}
+========================================
+Keep your secret code safe.
+Eat Smart. Live Nush.
+========================================
+            `.trim();
+
+            const blob = new Blob([receiptText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Nush-Receipt-${o.orderNumber}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Receipt downloaded!');
+        }
+
+        /* =====================================================
+           PRINT RECEIPT
+        ===================================================== */
+        function printReceipt() {
+            if (!currentOrder) return;
+            window.print();
+        }
+
+        /* =====================================================
+           CONFIRM & SEND TO WHATSAPP
+        ===================================================== */
+        function confirmAndSendToWhatsApp() {
+            if (!currentOrder) return;
+
+            const o = currentOrder;
             let msg = 'Hello Nush! I would like to place an order.%0A%0A';
+            msg += `*ORDER NUMBER:* ${o.orderNumber}%0A`;
+            msg += `*ORDER DATE & TIME:* ${o.orderDateStr}%0A`;
+            msg += `*EST. DELIVERY / PICKUP:* ${o.estStr}%0A`;
+            msg += `*NAME:* ${o.name}%0A`;
+            msg += `*SECRET CODE (PIN):* ${o.pin}%0A%0A`;
+
             msg += '*ORDER DETAILS*%0A';
-            cart.forEach(item => {
+            o.items.forEach(item => {
                 msg += `• ${item.qty} x ${item.name} = R${item.price * item.qty}%0A`;
             });
-            msg += `%0A*Subtotal:* R${getSubtotal()}%0A`;
-            if (fulfilment === 'delivery') msg += `*Delivery / Transport:* R${DELIVERY_FEE}%0A`;
-            else msg += `*Fulfilment:* Pickup%0A`;
-            msg += `*TOTAL:* R${getTotal()}%0A%0A`;
-            msg += `*Collection / Delivery:* ` +
-                   (fulfilment === 'delivery' ? 'Delivery (Ka Shikundu Xifaxani area)' : 'Pickup at Ka Shikundu Xifaxani, near Malayi') +
-                   `%0A%0APlease confirm my order and let me know the estimated time. Thank you!`;
+
+            msg += `%0A*Subtotal:* R${o.subtotal}%0A`;
+            if (o.fulfilment === 'delivery') {
+                msg += `*Delivery Fee:* R${o.deliveryFee}%0A`;
+            } else {
+                msg += `*Fulfilment:* Pickup%0A`;
+            }
+            msg += `*TOTAL:* R${o.total}%0A%0A`;
+            msg += `*Fulfilment:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}%0A`;
+            msg += `*Address / Pickup Note:* ${o.address}%0A`;
+            msg += `%0APlease confirm my order. Thank you!`;
+
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmModal'));
+            modal.hide();
 
             window.open(`https://wa.me/27605222169?text=${msg}`, '_blank');
+
+            // Clear cart after order
+            cart = [];
+            updateCartUI();
+            closeCart();
+            showToast(`Order ${o.orderNumber} sent to WhatsApp!`);
         }
 
         /* =====================================================
@@ -1709,8 +2078,8 @@
         ===================================================== */
         const BOT_KNOWLEDGE = {
             greeting: [
-                "Hey! 👋 I'm NushBot, your food assistant. Ask me about our menu, prices, delivery, location, or how to order.",
-                "Welcome to Nation Nutritionist Nush! 🍔 I can help with menu items, prices, delivery (R10), hours, or placing an order.",
+                "Hey! 👋 I'm NushBot, your food assistant. Ask me about our menu, prices, delivery (R10 in, R15 out), location, or how to order.",
+                "Welcome to Nation Nutritionist Nush! 🍔 I can help with menu items, prices, delivery zones, hours, or placing an order.",
                 "Hi there! 😊 I'm trained on everything Nush. What can I help you with — Kotas, Chips, delivery, or location?"
             ],
             menu: [
@@ -1719,11 +2088,11 @@
             ],
             prices: [
                 "Here are our prices 💰<ul class='bot-list'><li>Kota Classic — <strong>R20</strong></li><li>Kota Viena — <strong>R30</strong></li><li>Kota Russian — <strong>R35</strong></li><li>Kota Full Russian — <strong>R40</strong></li><li>Kota Burger Patty — <strong>R40</strong></li><li>Chips Small — <strong>R15</strong></li><li>Chips Medium — <strong>R20</strong></li><li>Chips Large — <strong>R30</strong></li><li>Chips Extra Large — <strong>R40</strong></li><li>Ultimate Holiday Combo — <strong>R65</strong></li></ul>",
-                "Kotas start at R20, Chips at R15, and the Ultimate Combo is R65. Delivery is a flat R10."
+                "Kotas start at R20, Chips at R15, and the Ultimate Combo is R65. Delivery is R10 inside Xikundu and R15 outside."
             ],
             delivery: [
-                "Yes! We deliver locally for a flat <strong>R10 transport fee</strong> 🚚. Choose <em>Delivery (R10)</em> in your order bag, and the fee is added automatically.",
-                "Delivery is available in the Ka Shikundu Xifaxani area for just <strong>R10</strong>. You can also pick up for free near Malayi."
+                "Yes! Delivery is <strong>R10 inside Ka Shikundu / Xifaxani</strong> and <strong>R15 outside (Malayi area)</strong> 🚚. Choose Delivery in your order bag, pick your zone, and enter your address.",
+                "We deliver locally: R10 inside Xikundu, R15 outside. You can also pick up for free near Malayi."
             ],
             location: [
                 "We're at <strong>Ka Shikundu Xifaxani, near Malayi</strong> 📍 (Limpopo, South Africa). Tap the Location tab for the map and directions.",
@@ -1738,8 +2107,8 @@
                 "Our numbers: 069 467 6438 · 060 522 2169 · 067 099 4251. Tap the floating WhatsApp button to chat instantly."
             ],
             order: [
-                "Ordering is easy 🛒<ul class='bot-list'><li>1. Open the <strong>Menu</strong> tab and tap <strong>Add</strong>.</li><li>2. Open <strong>My Order</strong> and choose Pickup or Delivery (R10).</li><li>3. Tap <strong>Send Order via WhatsApp</strong> — we confirm in minutes!</li></ul>",
-                "Add items to your order bag, choose pickup or delivery, then send the order to our WhatsApp."
+                "Ordering is easy 🛒<ul class='bot-list'><li>1. Open the <strong>Menu</strong> tab and tap <strong>Add</strong>.</li><li>2. Open <strong>My Order</strong>, choose Pickup or Delivery (R10 in / R15 out).</li><li>3. Enter your <strong>Full Name</strong>, <strong>Address</strong>, and a <strong>4-Digit Secret Code (PIN)</strong>.</li><li>4. Review your receipt, download/print it, then send to WhatsApp!</li></ul>",
+                "Add items to your order bag, choose pickup or delivery, enter your name, address, and secret PIN, then review and send the order to our WhatsApp."
             ],
             combo: [
                 "Our <strong>Ultimate Holiday Combo</strong> is R65 🎁 — 1 x Ultimate Kota + 1 x Medium Chips + 1 x Cold Drink. Tap the Combo banner on the Menu page to add it!",
@@ -1754,7 +2123,7 @@
                 "Happy to help! Let me know if you need anything else."
             ],
             fallback: [
-                "I'm not sure about that one 🤔 — but I can help with menu, prices, delivery (R10), location, hours, contact numbers, combos, or how to order. Try a quick button below!",
+                "I'm not sure about that one 🤔 — but I can help with menu, prices, delivery (R10 in / R15 out), location, hours, contact numbers, combos, or how to order. Try a quick button below!",
                 "Hmm, I didn't catch that. Ask me about our menu, prices, delivery, location, or how to order.",
                 "I'm still learning that topic! For anything specific, WhatsApp us at 069 467 6438."
             ]
@@ -1810,11 +2179,11 @@
             if (/(hi|hello|hey|good\s?(morning|afternoon|evening)|howzit|hola)/.test(t)) return 'greeting';
             if (/(menu|what do you (have|sell)|food|kota|kotas|chips|options)/.test(t)) return 'menu';
             if (/(price|prices|cost|how much|rand|r\d+)/.test(t)) return 'prices';
-            if (/(deliver|delivery|transport|drop|bring|r10|fee)/.test(t)) return 'delivery';
+            if (/(deliver|delivery|transport|drop|bring|r10|r15|fee)/.test(t)) return 'delivery';
             if (/(where|location|address|find|direction|map|malayi|xifaxani|shikundu)/.test(t)) return 'location';
             if (/(hour|open|close|time|when|holiday)/.test(t)) return 'hours';
             if (/(contact|number|phone|call|whatsapp|reach)/.test(t)) return 'contact';
-            if (/(order|buy|how to|checkout|bag|cart)/.test(t)) return 'order';
+            if (/(order|buy|how to|checkout|bag|cart|pin|secret|code)/.test(t)) return 'order';
             if (/(combo|special|deal|holiday combo|save)/.test(t)) return 'combo';
             if (/(pay|payment|cash|eft|card)/.test(t)) return 'payment';
             if (/(thank|thanks|thanx|dankie|enx|awesome|great)/.test(t)) return 'thanks';
