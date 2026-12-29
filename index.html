@@ -1873,10 +1873,11 @@
             document.getElementById('receiptContent').innerHTML = `
                 <div style="text-align:center; margin-bottom:12px;">
                     <div style="font-weight:900; font-size:1.1rem; color:var(--dark);">NATION NUTRITIONIST NUSH</div>
-                    <div style="font-size:.74rem; color:var(--muted);">Ka Shikundu Xifaxani, near Malayi</div>
+                    <div style="font-size:.74rem; color:var(--muted);">Ka Shikundu Xifaxani, near Malayi, Limpopo, South Africa</div>
+                    <div style="font-size:.74rem; color:var(--muted);">Eat Smart. Live Nush.</div>
                 </div>
                 <div class="receipt-row"><span>Order Number</span><strong>${orderNumber}</strong></div>
-                <div class="receipt-row"><span>Order Date & Time</span><strong>${orderDateStr}</strong></div>
+                <div class="receipt-row"><span>Order Date &amp; Time</span><strong>${orderDateStr}</strong></div>
                 <div class="receipt-row"><span>Est. Delivery / Pickup</span><strong>${estStr}</strong></div>
                 <div class="receipt-row"><span>Customer</span><strong>${name}</strong></div>
                 <div class="receipt-row"><span>Fulfilment</span><strong>${fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}</strong></div>
@@ -1889,7 +1890,10 @@
                 <div class="receipt-row"><span>Total</span><strong style="color:var(--primary); font-size:1.05rem;">R${total}</strong></div>
                 <div class="receipt-code">${pin}</div>
                 <p style="font-size:.74rem; color:var(--muted); text-align:center; margin:0;">
-                    Keep your secret code safe. You'll use it to confirm your order.
+                    Keep your secret code safe. The cashier will ask for your order number and PIN to confirm.
+                </p>
+                <p style="font-size:.74rem; color:var(--muted); text-align:center; margin:4px 0 0;">
+                    Thank you for supporting local!
                 </p>
             `;
 
@@ -2045,6 +2049,7 @@
 
         /* =====================================================
            CONFIRM: AUTO-DOWNLOAD PDF + SEND FULL RECEIPT TO WHATSAPP
+           (Uses encodeURIComponent so & and all characters never cut off)
         ===================================================== */
         function confirmAndSendToWhatsApp() {
             if (!currentOrder) return;
@@ -2057,50 +2062,53 @@
                 doc.save(`Nush-Receipt-${o.orderNumber}.pdf`);
             }
 
-            // 2) Build the full receipt message for WhatsApp
+            // 2) Build the full receipt message for WhatsApp — exact match to receipt
             const zoneText = o.fulfilment === 'delivery'
                 ? (o.deliveryFee === 10 ? 'Inside Ka Shikundu / Xifaxani (R10)' : 'Outside Xikundu / Malayi (R15)')
                 : 'Pickup at Ka Shikundu Xifaxani, near Malayi';
 
-            let msg = '================================%0A';
-            msg += '*NATION NUTRITIONIST NUSH*%0A';
-            msg += 'Ka Shikundu Xifaxani, near Malayi, Limpopo, South Africa%0A';
-            msg += 'Eat Smart. Live Nush.%0A';
-            msg += '================================%0A%0A';
-
-            msg += '*ORDER DETAILS*%0A';
-            msg += `*Order Number:* ${o.orderNumber}%0A`;
-            msg += `*Order Date & Time:* ${o.orderDateStr}%0A`;
-            msg += `*Est. Delivery / Pickup:* ${o.estStr}%0A`;
-            msg += `*Customer:* ${o.name}%0A`;
-            msg += `*Fulfilment:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}%0A`;
-            msg += `*Address / Note:* ${o.address}%0A`;
-            msg += `*Zone:* ${zoneText}%0A%0A`;
-
-            msg += '*ITEMS*%0A';
+            const lines = [];
+            lines.push('================================');
+            lines.push('*NATION NUTRITIONIST NUSH*');
+            lines.push('Ka Shikundu Xifaxani, near Malayi, Limpopo, South Africa');
+            lines.push('Eat Smart. Live Nush.');
+            lines.push('================================');
+            lines.push('');
+            lines.push('*ORDER DETAILS*');
+            lines.push(`*Order Number:* ${o.orderNumber}`);
+            lines.push(`*Order Date & Time:* ${o.orderDateStr}`);
+            lines.push(`*Est. Delivery / Pickup:* ${o.estStr}`);
+            lines.push(`*Customer:* ${o.name}`);
+            lines.push(`*Fulfilment:* ${o.fulfilment === 'delivery' ? 'Delivery' : 'Pickup'}`);
+            lines.push(`*Address / Note:* ${o.address}`);
+            lines.push(`*Zone:* ${zoneText}`);
+            lines.push('');
+            lines.push('*ITEMS*');
             o.items.forEach(item => {
-                msg += `• ${item.qty} x ${item.name} = R${item.price * item.qty}%0A`;
+                lines.push(`1 x ${item.name} R${item.price * item.qty}`);
             });
-            msg += '%0A';
-
-            msg += `*Subtotal:* R${o.subtotal}%0A`;
+            lines.push('');
+            lines.push(`*Subtotal:* R${o.subtotal}`);
             if (o.fulfilment === 'delivery') {
-                msg += `*Delivery Fee:* R${o.deliveryFee}%0A`;
+                lines.push(`*Delivery Fee:* R${o.deliveryFee}`);
             }
-            msg += `*TOTAL:* R${o.total}%0A%0A`;
+            lines.push(`*TOTAL:* R${o.total}`);
+            lines.push('');
+            lines.push('================================');
+            lines.push(`*SECRET CODE (PIN):* ${o.pin}`);
+            lines.push('================================');
+            lines.push('');
+            lines.push('Keep your secret code safe. The cashier will ask for your *Order Number* and *PIN* to confirm.');
+            lines.push('Thank you for supporting local!');
 
-            msg += '================================%0A';
-            msg += `*SECRET CODE (PIN):* ${o.pin}%0A`;
-            msg += '================================%0A%0A';
-
-            msg += 'Keep your secret code safe. The cashier will ask for your *Order Number* and *PIN* to confirm.%0A';
-            msg += 'Thank you for supporting local!';
+            const fullMessage = lines.join('\n');
+            const encodedMessage = encodeURIComponent(fullMessage);
 
             const modal = bootstrap.Modal.getInstance(document.getElementById('confirmModal'));
             modal.hide();
 
-            // 3) Open WhatsApp with the full receipt message
-            window.open(`https://wa.me/27605222169?text=${msg}`, '_blank');
+            // 3) Open WhatsApp with the full receipt message safely encoded
+            window.open(`https://wa.me/27605222169?text=${encodedMessage}`, '_blank');
 
             // 4) Clear cart and close drawer
             cart = [];
@@ -2120,8 +2128,8 @@
                 showToast('Please fill in all fields');
                 return;
             }
-            let msg = `Hello Nush!%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Message:* ${message}`;
-            window.open(`https://wa.me/27605222169?text=${msg}`, '_blank');
+            const msg = `Hello Nush!\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Message:* ${message}`;
+            window.open(`https://wa.me/27605222169?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         /* =====================================================
