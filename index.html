@@ -2258,34 +2258,28 @@
                 setTimeout(() => {
                     typing.remove();
                     const msg = document.createElement('div');
-                    msg.className = `bot-msg ${sender}`;
+                    msg.className = 'bot-msg ' + sender;
                     msg.innerHTML = html;
                     container.appendChild(msg);
                     container.scrollTop = container.scrollHeight;
-                }, 650);
+                }, 700);
             } else {
                 const msg = document.createElement('div');
-                msg.className = `bot-msg ${sender}`;
+                msg.className = 'bot-msg ' + sender;
                 msg.innerHTML = html;
                 container.appendChild(msg);
                 container.scrollTop = container.scrollHeight;
             }
         }
 
-        function classifyIntent(text) {
-            const t = text.toLowerCase();
-            if (/(hi|hello|hey|good\s?(morning|afternoon|evening)|howzit|hola)/.test(t)) return 'greeting';
-            if (/(menu|what do you (have|sell)|food|kota|kotas|chips|options)/.test(t)) return 'menu';
-            if (/(price|prices|cost|how much|rand|r\d+)/.test(t)) return 'prices';
-            if (/(deliver|delivery|transport|drop|bring|r10|r15|fee)/.test(t)) return 'delivery';
-            if (/(where|location|address|find|direction|map|malayi|xifaxani|shikundu)/.test(t)) return 'location';
-            if (/(hour|open|close|time|when|holiday)/.test(t)) return 'hours';
-            if (/(contact|number|phone|call|whatsapp|reach)/.test(t)) return 'contact';
-            if (/(order|buy|how to|checkout|bag|cart|pin|secret|code)/.test(t)) return 'order';
-            if (/(combo|special|deal|holiday combo|save)/.test(t)) return 'combo';
-            if (/(pay|payment|cash|eft|card)/.test(t)) return 'payment';
-            if (/(thank|thanks|thanx|dankie|enx|awesome|great)/.test(t)) return 'thanks';
-            return 'fallback';
+        function quickAsk(topic) {
+            const labelMap = {
+                menu: 'Menu', delivery: 'Delivery', location: 'Location',
+                prices: 'Prices', combo: 'Combo', hours: 'Hours', order: 'How to order'
+            };
+            addBotMessage(labelMap[topic] || topic, 'user');
+            const reply = pickRandom(BOT_KNOWLEDGE[topic] || BOT_KNOWLEDGE.fallback);
+            addBotMessage(reply, 'bot', true);
         }
 
         function sendBotMessage() {
@@ -2294,23 +2288,33 @@
             if (!text) return;
             addBotMessage(text, 'user');
             input.value = '';
-            const intent = classifyIntent(text);
-            addBotMessage(pickRandom(BOT_KNOWLEDGE[intent]), 'bot', true);
+            const reply = getBotReply(text);
+            addBotMessage(reply, 'bot', true);
         }
 
-        function quickAsk(topic) {
-            addBotMessage(topic.charAt(0).toUpperCase() + topic.slice(1), 'user');
-            const intent = topic === 'prices' ? 'prices' : topic;
-            addBotMessage(pickRandom(BOT_KNOWLEDGE[intent]), 'bot', true);
+        function getBotReply(text) {
+            const t = text.toLowerCase();
+            const has = (...words) => words.some(w => t.includes(w));
+
+            if (has('hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening')) return pickRandom(BOT_KNOWLEDGE.greeting);
+            if (has('menu', 'what do you sell', 'food', 'kota', 'chips')) return pickRandom(BOT_KNOWLEDGE.menu);
+            if (has('price', 'cost', 'how much', 'rand', 'r20', 'r30', 'r40', 'r65')) return pickRandom(BOT_KNOWLEDGE.prices);
+            if (has('deliver', 'delivery', 'transport', 'r10', 'r15', 'drop')) return pickRandom(BOT_KNOWLEDGE.delivery);
+            if (has('where', 'location', 'address', 'direction', 'map', 'malayi', 'xikundu', 'xifaxani')) return pickRandom(BOT_KNOWLEDGE.location);
+            if (has('hour', 'open', 'close', 'time', 'when')) return pickRandom(BOT_KNOWLEDGE.hours);
+            if (has('contact', 'phone', 'number', 'call', 'whatsapp', 'reach')) return pickRandom(BOT_KNOWLEDGE.contact);
+            if (has('how to order', 'order', 'place', 'buy', 'checkout', 'pin', 'secret code')) return pickRandom(BOT_KNOWLEDGE.order);
+            if (has('combo', 'holiday', 'special', 'deal')) return pickRandom(BOT_KNOWLEDGE.combo);
+            if (has('pay', 'payment', 'cash', 'eft', 'card')) return pickRandom(BOT_KNOWLEDGE.payment);
+            if (has('thank', 'thanks', 'thanx', 'cheers')) return pickRandom(BOT_KNOWLEDGE.thanks);
+            return pickRandom(BOT_KNOWLEDGE.fallback);
         }
 
         /* =====================================================
            INIT
         ===================================================== */
-        document.addEventListener('DOMContentLoaded', () => {
-            renderMenu();
-            updateCartUI();
-        });
+        renderMenu();
+        updateCartUI();
     </script>
 </body>
 </html>
