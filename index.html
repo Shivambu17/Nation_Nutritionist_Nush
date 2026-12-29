@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nation Nutritionist Nush | Order Kota & Chips Online</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E85D04;
+            --primary-dark: #C94A00;
+            --secondary: #2B9348;
+            --secondary-dark: #1E7A36;
+            --accent: #FFD60A;
+            --dark: #121212;
+            --dark-2: #1E1E1E;
+            --light: #FFFDF7;
+            --text: #2D2D2D;
+            --muted: #6C757D;
+            --danger: #D62828;
+            --radius: 18px;
+            --shadow: 0 10px 30px rgba(0,0,0,.08);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,.16);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+
+        body {
+            font-family:'Poppins',sans-serif;
+            background:var(--light);
+            color:var(--text);
+            overflow-x:hidden;
+            -webkit-font-smoothing:antialiased;
+        }
+
+        h1,h2,h3,h4,h5,h6 { font-family:'Poppins',sans-serif; font-weight:800; color:var(--dark); }
+        .text-orange { color:var(--primary) !important; }
+        .text-green { color:var(--secondary) !important; }
+        .text-accent { color:var(--accent) !important; }
+
+        ::-webkit-scrollbar { width:8px; }
+        ::-webkit-scrollbar-track { background:#f1f1f1; }
+        ::-webkit-scrollbar-thumb { background:var(--primary); border-radius:10px; }
+
+        /* ================= PRELOADER ================= */
+        .preloader {
+            position:fixed; inset:0; z-index:9999;
+            background:linear-gradient(135deg, var(--dark) 0%, #2a1a0e 100%);
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            transition:opacity .7s ease, visibility .7s ease;
+        }
+        .preloader.hidden { opacity:0; visibility:hidden; }
+        .preloader-logo {
+            width:90px; height:90px; border-radius:24px;
+            background:linear-gradient(135deg, var(--accent), var(--primary));
+            display:flex; align-items:center; justify-content:center;
+            font-weight:900; font-size:2.8rem; color:var(--dark);
+            box-shadow:0 0 60px rgba(232,93,4,.6);
+            animation:preloaderPulse 1.2s ease-in-out infinite;
+            margin-bottom:22px;
+        }
+        @keyframes preloaderPulse {
+            0%,100% { transform:scale(1); box-shadow:0 0 40px rgba(232,93,4,.5); }
+            50% { transform:scale(1.08); box-shadow:0 0 80px rgba(255,214,10,.8); }
+        }
+        .preloader-text {
+            color:white; font-weight:800; letter-spacing:3px; font-size:.85rem;
+            text-transform:uppercase; opacity:.85; margin-bottom:20px;
+        }
+        .preloader-bar {
+            width:200px; height:5px; background:rgba(255,255,255,.12);
+            border-radius:50px; overflow:hidden;
+        }
+        .preloader-bar-fill {
+            height:100%; width:0%;
+            background:linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius:50px; transition:width .4s ease;
+        }
+        .preloader-percent {
+            color:var(--accent); font-size:.78rem; font-weight:700;
+            margin-top:10px; letter-spacing:1px;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            background:rgba(255,255,255,.96);
+            backdrop-filter:blur(14px);
+            -webkit-backdrop-filter:blur(14px);
+            box-shadow:0 4px 24px rgba(0,0,0,.07);
+            padding:10px 0;
+            z-index:1050;
+            position:fixed; width:100%; top:0;
+            border-bottom:3px solid var(--primary);
+            transition:all .3s ease;
+        }
+        .navbar.scrolled { padding:6px 0; box-shadow:0 6px 30px rgba(0,0,0,.12); }
+
+        .brand-wrap { display:flex; align-items:center; gap:12px; text-decoration:none; }
+        .brand-logo {
+            width:54px; height:54px; border-radius:14px;
+            background:linear-gradient(135deg, var(--accent), var(--primary));
+            display:flex; align-items:center; justify-content:center;
+            font-weight:900; font-size:1.6rem; color:var(--dark);
+            box-shadow:0 6px 16px rgba(232,93,4,.35);
+            border:3px solid white; flex-shrink:0;
+            transition:transform .3s;
+        }
+        .brand-wrap:hover .brand-logo { transform:rotate(-6deg) scale(1.05); }
+        .brand-text { line-height:1.05; }
+        .brand-text .top {
+            font-size:.68rem; font-weight:700; letter-spacing:1.4px;
+            color:var(--secondary); text-transform:uppercase;
+        }
+        .brand-text .main {
+            font-size:1.45rem; font-weight:900; color:var(--dark);
+            letter-spacing:.5px;
+        }
+        .brand-text .main span { color:var(--primary); }
+
+        .nav-link {
+            font-weight:600; color:var(--dark) !important;
+            margin:0 6px; padding:8px 12px !important;
+            font-size:.93rem; position:relative;
+            border-radius:8px; transition:all .25s; cursor:pointer;
+        }
+        .nav-link:after {
+            content:''; position:absolute; width:0; height:3px;
+            bottom:2px; left:50%; transform:translateX(-50%);
+            background:var(--primary); transition:width .3s; border-radius:3px;
+        }
+        .nav-link:hover, .nav-link.active { color:var(--primary) !important; }
+        .nav-link:hover:after, .nav-link.active:after { width:60%; }
+
+        .cart-btn {
+            position:relative;
+            background:linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color:white; border:none;
+            padding:9px 18px; border-radius:50px;
+            font-weight:700; font-size:.9rem;
+            display:flex; align-items:center; gap:8px;
+            box-shadow:0 6px 18px rgba(43,147,72,.35);
+            transition:all .25s; margin-left:10px;
+        }
+        .cart-btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(43,147,72,.5); }
+        .cart-count {
+            background:var(--accent); color:var(--dark);
+            font-size:.72rem; font-weight:900;
+            min-width:22px; height:22px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            padding:0 5px; transition:transform .3s;
+        }
+        .cart-count.bump { transform:scale(1.35); }
+
+        /* ================= MULTI-PAGE SYSTEM ================= */
+        .page-container {
+            position:relative;
+            min-height:100vh;
+            margin-top:76px;
+        }
+        .page {
+            display:none;
+            animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both;
+        }
+        .page.active { display:block; }
+        @keyframes pageIn {
+            from { opacity:0; transform:translateX(34px) scale(.985); }
+            to { opacity:1; transform:translateX(0) scale(1); }
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            min-height:calc(100vh - 76px);
+            display:flex; align-items:center;
+            position:relative; overflow:hidden;
+            padding:70px 0 60px;
+            background:linear-gradient(120deg, rgba(18,18,18,.88) 0%, rgba(232,93,4,.82) 60%, rgba(43,147,72,.85) 100%),
+                url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color:white;
+        }
+        .hero:before {
+            content:''; position:absolute; inset:0;
+            background:radial-gradient(circle at 80% 20%, rgba(255,214,10,.18), transparent 55%);
+            pointer-events:none;
+        }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(255,214,10,.18);
+            border:1px solid rgba(255,214,10,.5);
+            color:var(--accent);
+            padding:7px 18px; border-radius:50px;
+            font-weight:700; font-size:.8rem; letter-spacing:1px;
+            text-transform:uppercase; margin-bottom:22px;
+        }
+        .hero-title {
+            font-size:clamp(2.4rem, 5.5vw, 4.4rem);
+            font-weight:900; line-height:1.05;
+            margin-bottom:18px; text-transform:uppercase;
+            text-shadow:4px 4px 0 rgba(0,0,0,.25);
+        }
+        .hero-title .line-orange { color:var(--accent); display:block; }
+        .hero-title .line-green { color:#7AE582; display:block; }
+        .hero-sub {
+            font-size:1.15rem; max-width:620px;
+            opacity:.95; margin-bottom:32px; font-weight:400;
+        }
+        .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+
+        .btn-primary-x {
+            background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; border:2px solid var(--accent);
+            padding:14px 34px; border-radius:50px;
+            font-weight:800; font-size:.95rem; text-transform:uppercase;
+            letter-spacing:.6px; transition:all .3s;
+            box-shadow:0 10px 26px rgba(232,93,4,.45);
+            display:inline-flex; align-items:center; gap:10px;
+            text-decoration:none; cursor:pointer;
+        }
+        .btn-primary-x:hover {
+            background:linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            border-color:white; transform:translateY(-4px);
+            box-shadow:0 16px 34px rgba(43,147,72,.55);
+            color:white;
+        }
+        .btn-ghost-x {
+            background:rgba(255,255,255,.1);
+            border:2px solid rgba(255,255,255,.7);
+            color:white; padding:14px 30px; border-radius:50px;
+            font-weight:700; font-size:.95rem;
+            backdrop-filter:blur(6px); transition:all .3s;
+            display:inline-flex; align-items:center; gap:10px;
+            text-decoration:none; cursor:pointer;
+        }
+        .btn-ghost-x:hover { background:white; color:var(--dark); transform:translateY(-4px); }
+
+        .hero-stats {
+            display:flex; gap:28px; margin-top:44px; flex-wrap:wrap;
+        }
+        .stat-item { display:flex; flex-direction:column; }
+        .stat-num { font-size:1.8rem; font-weight:900; color:var(--accent); line-height:1; }
+        .stat-label { font-size:.8rem; opacity:.85; text-transform:uppercase; letter-spacing:.8px; margin-top:4px; }
+
+        /* ================= SECTIONS ================= */
+        .section { padding:80px 0; }
+        .section-alt { background:linear-gradient(180deg,#fff 0%, #FFF7EC 100%); }
+        .section-head { text-align:center; margin-bottom:50px; }
+        .section-tag {
+            display:inline-block; background:rgba(232,93,4,.12);
+            color:var(--primary); font-weight:800; font-size:.75rem;
+            letter-spacing:1.6px; text-transform:uppercase;
+            padding:6px 18px; border-radius:50px; margin-bottom:12px;
+        }
+        .section-title {
+            font-size:clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight:900; text-transform:uppercase;
+            letter-spacing:.5px; position:relative; display:inline-block;
+        }
+        .section-title:after {
+            content:''; position:absolute; width:70px; height:4px;
+            background:linear-gradient(90deg, var(--primary), var(--accent));
+            bottom:-14px; left:50%; transform:translateX(-50%);
+            border-radius:3px;
+        }
+        .section-desc {
+            color:var(--muted); max-width:640px; margin:26px auto 0;
+            font-size:.98rem;
+        }
+
+        /* ================= FEATURES ================= */
+        .feature-card {
+            background:white; border-radius:var(--radius);
+            padding:34px 24px; text-align:center;
+            box-shadow:var(--shadow); height:100%;
+            border-bottom:4px solid var(--primary);
+            transition:all .35s cubic-bezier(.2,.8,.2,1);
+        }
+        .feature-card:hover { transform:translateY(-10px); box-shadow:var(--shadow-lg); }
+        .feature-icon {
+            width:74px; height:74px; border-radius:22px;
+            background:linear-gradient(135deg, var(--primary), var(--accent));
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 18px; font-size:1.9rem; color:white;
+            box-shadow:0 10px 22px rgba(232,93,4,.3);
+        }
+        .feature-card h4 { font-size:1.12rem; margin-bottom:10px; }
+        .feature-card p { font-size:.88rem; color:var(--muted); margin:0; }
+
+        /* ================= MENU ================= */
+        .menu-toolbar {
+            display:flex; gap:12px; flex-wrap:wrap;
+            align-items:center; justify-content:space-between;
+            margin-bottom:36px;
+        }
+        .filter-pills { display:flex; gap:8px; flex-wrap:wrap; }
+        .pill {
+            border:2px solid #e9e9e9; background:white;
+            padding:9px 20px; border-radius:50px;
+            font-weight:700; font-size:.85rem; cursor:pointer;
+            transition:all .25s; color:var(--text);
+            display:inline-flex; align-items:center; gap:7px;
+        }
+        .pill:hover { border-color:var(--primary); color:var(--primary); }
+        .pill.active {
+            background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-color:var(--primary); color:white;
+            box-shadow:0 6px 18px rgba(232,93,4,.35);
+        }
+        .search-box { position:relative; flex:1; min-width:220px; max-width:340px; }
+        .search-box input {
+            width:100%; padding:11px 16px 11px 42px;
+            border-radius:50px; border:2px solid #e9e9e9;
+            font-size:.9rem; outline:none; transition:all .25s;
+            font-family:'Poppins',sans-serif;
+        }
+        .search-box input:focus { border-color:var(--primary); box-shadow:0 0 0 4px rgba(232,93,4,.1); }
+        .search-box i {
+            position:absolute; left:16px; top:50%; transform:translateY(-50%);
+            color:var(--muted); font-size:.9rem;
+        }
+
+        .menu-card {
+            background:white; border-radius:var(--radius);
+            overflow:hidden; box-shadow:var(--shadow);
+            transition:all .35s cubic-bezier(.2,.8,.2,1);
+            height:100%; display:flex; flex-direction:column;
+            border:1px solid rgba(0,0,0,.04);
+        }
+        .menu-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+        .menu-card .img-wrap { position:relative; overflow:hidden; height:190px; }
+        .menu-card .img-wrap img {
+            width:100%; height:100%; object-fit:cover;
+            transition:transform .6s ease;
+        }
+        .menu-card:hover .img-wrap img { transform:scale(1.08); }
+        .menu-card .badge-tag {
+            position:absolute; top:12px; left:12px;
+            background:var(--danger); color:white;
+            font-size:.68rem; font-weight:800; letter-spacing:.8px;
+            padding:5px 12px; border-radius:50px; text-transform:uppercase;
+        }
+        .menu-card .badge-tag.green { background:var(--secondary); }
+        .menu-card .badge-tag.gold { background:var(--accent); color:var(--dark); }
+        .menu-card .card-body {
+            padding:18px 18px 20px; display:flex; flex-direction:column; flex:1;
+        }
+        .menu-card h5 { font-size:1.05rem; margin-bottom:6px; font-weight:800; }
+        .menu-card .desc {
+            font-size:.82rem; color:var(--muted); line-height:1.55;
+            margin-bottom:14px; flex:1;
+        }
+        .menu-card .price-row {
+            display:flex; align-items:center; justify-content:space-between; gap:10px;
+        }
+        .menu-card .price { font-size:1.35rem; font-weight:900; color:var(--primary); line-height:1; }
+        .menu-card .price small {
+            font-size:.7rem; font-weight:600; color:var(--muted);
+            display:block; margin-top:2px;
+        }
+        .add-btn {
+            background:linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color:white; border:none;
+            padding:10px 18px; border-radius:50px;
+            font-weight:700; font-size:.82rem;
+            display:inline-flex; align-items:center; gap:7px;
+            transition:all .25s; cursor:pointer;
+            box-shadow:0 5px 14px rgba(43,147,72,.3);
+            white-space:nowrap;
+        }
+        .add-btn:hover { transform:translateY(-2px); box-shadow:0 9px 20px rgba(43,147,72,.45); }
+        .add-btn:active { transform:scale(.96); }
+
+        /* ================= COMBO BANNER ================= */
+        .combo-banner {
+            background:linear-gradient(135deg, var(--dark) 0%, #2a1a0e 100%);
+            border-radius:24px; padding:44px;
+            color:white; position:relative; overflow:hidden;
+            box-shadow:var(--shadow-lg);
+        }
+        .combo-banner h3 { color:white; font-size:1.9rem; position:relative; z-index:2; }
+        .combo-banner p { opacity:.85; position:relative; z-index:2; }
+        .combo-price-badge {
+            display:inline-flex; align-items:baseline; gap:6px;
+            background:var(--accent); color:var(--dark);
+            padding:10px 24px; border-radius:16px;
+            font-weight:900; font-size:2rem; line-height:1;
+            position:relative; z-index:2;
+        }
+        .combo-price-badge small { font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+
+        /* ================= LOCATION ================= */
+        .location-wrap {
+            border-radius:24px; overflow:hidden;
+            box-shadow:var(--shadow-lg); background:white;
+            border:1px solid rgba(0,0,0,.05);
+        }
+        .map-embed { width:100%; height:100%; min-height:420px; border:0; }
+        .location-info { padding:38px; }
+        .loc-row {
+            display:flex; gap:16px; align-items:flex-start;
+            padding:16px 0; border-bottom:1px dashed #eee;
+        }
+        .loc-row:last-child { border-bottom:none; }
+        .loc-icon {
+            width:48px; height:48px; border-radius:14px;
+            background:linear-gradient(135deg, var(--primary), var(--accent));
+            display:flex; align-items:center; justify-content:center;
+            color:white; font-size:1.2rem; flex-shrink:0;
+        }
+        .loc-row h6 { margin:0 0 3px; font-weight:800; font-size:.95rem; }
+        .loc-row p { margin:0; font-size:.88rem; color:var(--muted); }
+
+        /* ================= HOW IT WORKS ================= */
+        .step-card { text-align:center; padding:28px 18px; }
+        .step-num {
+            width:62px; height:62px; border-radius:50%;
+            background:linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color:white; font-weight:900; font-size:1.4rem;
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 16px;
+            box-shadow:0 8px 20px rgba(43,147,72,.35);
+            border:4px solid white;
+        }
+        .step-card h5 { font-size:1.05rem; margin-bottom:8px; }
+        .step-card p { font-size:.86rem; color:var(--muted); margin:0; }
+
+        /* ================= TESTIMONIALS ================= */
+        .testimonial-card {
+            background:white; border-radius:var(--radius);
+            padding:28px; box-shadow:var(--shadow);
+            height:100%; border-left:4px solid var(--accent);
+            transition:all .3s;
+        }
+        .testimonial-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+        .stars { color:var(--accent); margin-bottom:12px; font-size:.95rem; }
+        .testimonial-card p { font-size:.9rem; color:#444; line-height:1.65; font-style:italic; }
+        .reviewer { display:flex; align-items:center; gap:12px; margin-top:18px; }
+        .reviewer-avatar {
+            width:44px; height:44px; border-radius:50%;
+            background:linear-gradient(135deg, var(--primary), var(--accent));
+            color:white; font-weight:800; display:flex;
+            align-items:center; justify-content:center;
+        }
+        .reviewer strong { display:block; font-size:.9rem; }
+        .reviewer span { font-size:.75rem; color:var(--muted); }
+
+        /* ================= CART DRAWER ================= */
+        .cart-overlay {
+            position:fixed; inset:0; background:rgba(0,0,0,.55);
+            z-index:2000; opacity:0; visibility:hidden;
+            transition:all .35s; backdrop-filter:blur(4px);
+        }
+        .cart-overlay.open { opacity:1; visibility:visible; }
+        .cart-drawer {
+            position:fixed; top:0; right:0;
+            width:100%; max-width:430px; height:100%;
+            background:white; z-index:2001;
+            transform:translateX(100%);
+            transition:transform .45s cubic-bezier(.77,0,.175,1);
+            display:flex; flex-direction:column;
+            box-shadow:-20px 0 60px rgba(0,0,0,.25);
+        }
+        .cart-drawer.open { transform:translateX(0); }
+        .cart-header {
+            background:linear-gradient(135deg, var(--dark), #2a1a0e);
+            color:white; padding:22px 24px;
+            display:flex; align-items:center; justify-content:space-between;
+        }
+        .cart-header h4 { color:white; margin:0; font-size:1.15rem; display:flex; align-items:center; gap:10px; }
+        .cart-close {
+            background:rgba(255,255,255,.12); border:none; color:white;
+            width:38px; height:38px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            cursor:pointer; transition:all .25s; font-size:1rem;
+        }
+        .cart-close:hover { background:var(--danger); transform:rotate(90deg); }
+        .cart-items { flex:1; overflow-y:auto; padding:20px 24px; }
+        .cart-empty { text-align:center; padding:70px 20px; color:var(--muted); }
+        .cart-empty i { font-size:3.4rem; color:#ddd; margin-bottom:16px; display:block; }
+        .cart-item {
+            display:flex; gap:14px; padding:14px 0;
+            border-bottom:1px solid #f0f0f0; align-items:center;
+        }
+        .cart-item img { width:64px; height:64px; border-radius:12px; object-fit:cover; flex-shrink:0; }
+        .cart-item-info { flex:1; min-width:0; }
+        .cart-item-info h6 { margin:0 0 3px; font-size:.9rem; font-weight:700; }
+        .cart-item-info .unit { font-size:.76rem; color:var(--muted); }
+        .qty-control {
+            display:inline-flex; align-items:center; gap:6px;
+            background:#f5f5f5; border-radius:50px; padding:4px; margin-top:8px;
+        }
+        .qty-control button {
+            width:26px; height:26px; border-radius:50%;
+            border:none; background:white; color:var(--primary);
+            font-weight:900; cursor:pointer; display:flex;
+            align-items:center; justify-content:center;
+            box-shadow:0 2px 6px rgba(0,0,0,.08); transition:all .2s;
+        }
+        .qty-control button:hover { background:var(--primary); color:white; }
+        .qty-control span { font-weight:800; font-size:.85rem; min-width:20px; text-align:center; }
+        .cart-item-right { text-align:right; flex-shrink:0; }
+        .cart-item-right .line-total { font-weight:900; color:var(--primary); font-size:.98rem; }
+        .remove-item { background:none; border:none; color:#ccc; cursor:pointer; font-size:.85rem; margin-top:8px; transition:color .2s; }
+        .remove-item:hover { color:var(--danger); }
+        .cart-footer { padding:20px 24px 26px; border-top:1px solid #eee; background:#fff; }
+        .fulfilment-toggle { display:flex; gap:8px; margin-bottom:16px; }
+        .fulfilment-toggle button {
+            flex:1; padding:10px; border-radius:12px;
+            border:2px solid #eee; background:white;
+            font-weight:700; font-size:.82rem; cursor:pointer;
+            transition:all .25s; color:var(--text);
+            display:flex; align-items:center; justify-content:center; gap:6px;
+        }
+        .fulfilment-toggle button.active {
+            border-color:var(--secondary); background:rgba(43,147,72,.08); color:var(--secondary);
+        }
+        .cart-summary-row {
+            display:flex; justify-content:space-between;
+            font-size:.9rem; margin-bottom:8px; color:var(--muted);
+        }
+        .cart-summary-row.total {
+            font-size:1.25rem; font-weight:900; color:var(--dark);
+            margin-top:12px; padding-top:12px; border-top:2px dashed #eee;
+        }
+        .cart-summary-row.total .amount { color:var(--primary); }
+        .checkout-btn {
+            width:100%; margin-top:16px;
+            background:linear-gradient(135deg, #25D366, #128C7E);
+            color:white; border:none; padding:15px;
+            border-radius:14px; font-weight:800; font-size:.98rem;
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            cursor:pointer; transition:all .25s;
+            box-shadow:0 8px 22px rgba(37,211,102,.4);
+        }
+        .checkout-btn:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(37,211,102,.55); }
+
+        /* ================= TOAST ================= */
+        .toast-container { position:fixed; bottom:24px; left:24px; z-index:3000; }
+        .toast-x {
+            background:var(--dark); color:white;
+            padding:14px 22px; border-radius:14px;
+            display:flex; align-items:center; gap:12px;
+            box-shadow:var(--shadow-lg); font-size:.88rem; font-weight:600;
+            margin-top:10px; animation:slideInLeft .35s ease;
+            border-left:4px solid var(--secondary);
+        }
+        .toast-x i { color:var(--accent); font-size:1.1rem; }
+        @keyframes slideInLeft {
+            from { opacity:0; transform:translateX(-40px); }
+            to { opacity:1; transform:translateX(0); }
+        }
+
+        /* ================= MODAL ================= */
+        .modal-content { border-radius:22px; overflow:hidden; border:none; }
+        .modal-header {
+            background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; border:none; padding:20px 26px;
+        }
+        .modal-header h5 { color:white; }
+        .modal-header .btn-close { filter:brightness(0) invert(1); }
+
+        /* ================= FLOATING WHATSAPP ================= */
+        .whatsapp-float {
+            position:fixed; width:62px; height:62px;
+            bottom:26px; right:26px; background:#25D366;
+            color:white; border-radius:50%; font-size:30px;
+            box-shadow:0 8px 24px rgba(37,211,102,.5);
+            z-index:1500; display:flex; align-items:center; justify-content:center;
+            transition:all .3s; text-decoration:none;
+            animation:pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform:scale(1.12) rotate(6deg); color:white; }
+        @keyframes pulse {
+            0%,100% { box-shadow:0 8px 24px rgba(37,211,102,.5); }
+            50% { box-shadow:0 8px 24px rgba(37,211,102,.5), 0 0 0 14px rgba(37,211,102,.12); }
+        }
+
+        /* ================= ASSISTANT BOT ================= */
+        .bot-float {
+            position:fixed; bottom:100px; right:26px;
+            width:66px; height:66px; border-radius:50%;
+            background:linear-gradient(135deg, var(--primary), var(--accent));
+            color:var(--dark); border:3px solid white;
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.8rem; cursor:pointer; z-index:1600;
+            box-shadow:0 10px 28px rgba(232,93,4,.5);
+            transition:all .3s; animation:botFloat 3s ease-in-out infinite;
+        }
+        .bot-float:hover { transform:scale(1.1); }
+        .bot-float .bot-dot {
+            position:absolute; top:2px; right:2px;
+            width:14px; height:14px; border-radius:50%;
+            background:var(--secondary); border:2px solid white;
+            animation:blink 1.5s infinite;
+        }
+        @keyframes botFloat {
+            0%,100% { transform:translateY(0); }
+            50% { transform:translateY(-8px); }
+        }
+        @keyframes blink {
+            0%,100% { opacity:1; }
+            50% { opacity:.3; }
+        }
+
+        .bot-window {
+            position:fixed; bottom:100px; right:26px;
+            width:360px; max-width:calc(100vw - 40px);
+            height:520px; max-height:calc(100vh - 140px);
+            background:white; border-radius:22px;
+            box-shadow:0 30px 80px rgba(0,0,0,.3);
+            z-index:1700; display:flex; flex-direction:column;
+            overflow:hidden;
+            transform:translateY(30px) scale(.95); opacity:0; visibility:hidden;
+            transition:all .35s cubic-bezier(.2,.8,.2,1);
+        }
+        .bot-window.open { transform:translateY(0) scale(1); opacity:1; visibility:visible; }
+
+        .bot-header {
+            background:linear-gradient(135deg, var(--dark), #2a1a0e);
+            color:white; padding:16px 18px;
+            display:flex; align-items:center; gap:12px;
+        }
+        .bot-avatar {
+            width:42px; height:42px; border-radius:50%;
+            background:linear-gradient(135deg, var(--accent), var(--primary));
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.3rem; color:var(--dark); flex-shrink:0;
+        }
+        .bot-header-info { flex:1; }
+        .bot-header-info h6 { margin:0; color:white; font-size:.95rem; font-weight:800; }
+        .bot-header-info span {
+            font-size:.72rem; color:#9be7a8; display:flex; align-items:center; gap:5px;
+        }
+        .bot-header-info span:before {
+            content:''; width:7px; height:7px; border-radius:50%;
+            background:#4ade80; animation:blink 1.5s infinite;
+        }
+        .bot-close {
+            background:rgba(255,255,255,.12); border:none; color:white;
+            width:34px; height:34px; border-radius:50%;
+            cursor:pointer; transition:all .25s;
+        }
+        .bot-close:hover { background:var(--danger); transform:rotate(90deg); }
+
+        .bot-messages {
+            flex:1; overflow-y:auto; padding:18px;
+            background:#f7f8fa;
+            display:flex; flex-direction:column; gap:12px;
+        }
+        .bot-msg {
+            max-width:82%; padding:12px 15px; border-radius:16px;
+            font-size:.85rem; line-height:1.55;
+            animation:msgIn .35s ease; word-wrap:break-word;
+        }
+        @keyframes msgIn {
+            from { opacity:0; transform:translateY(10px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+        .bot-msg.bot {
+            background:white; color:var(--text);
+            border-bottom-left-radius:4px;
+            box-shadow:0 2px 8px rgba(0,0,0,.06);
+            align-self:flex-start;
+        }
+        .bot-msg.user {
+            background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; border-bottom-right-radius:4px;
+            align-self:flex-end;
+        }
+        .bot-msg .bot-list { margin:6px 0 0; padding-left:18px; }
+        .bot-msg .bot-list li { margin-bottom:4px; }
+
+        .bot-typing {
+            display:flex; gap:5px; padding:12px 15px;
+            background:white; border-radius:16px; border-bottom-left-radius:4px;
+            width:fit-content; box-shadow:0 2px 8px rgba(0,0,0,.06);
+            align-self:flex-start;
+        }
+        .bot-typing span {
+            width:7px; height:7px; border-radius:50%;
+            background:#bbb; animation:typing 1.2s infinite;
+        }
+        .bot-typing span:nth-child(2) { animation-delay:.2s; }
+        .bot-typing span:nth-child(3) { animation-delay:.4s; }
+        @keyframes typing {
+            0%,60%,100% { transform:translateY(0); opacity:.5; }
+            30% { transform:translateY(-6px); opacity:1; }
+        }
+
+        .bot-quick {
+            display:flex; gap:6px; flex-wrap:wrap;
+            padding:10px 14px; background:white;
+            border-top:1px solid #eee;
+        }
+        .bot-quick button {
+            border:1.5px solid var(--primary);
+            background:white; color:var(--primary);
+            padding:6px 12px; border-radius:50px;
+            font-size:.74rem; font-weight:700; cursor:pointer;
+            transition:all .2s;
+        }
+        .bot-quick button:hover { background:var(--primary); color:white; }
+
+        .bot-input {
+            display:flex; gap:8px; padding:12px 14px;
+            background:white; border-top:1px solid #eee;
+        }
+        .bot-input input {
+            flex:1; border:1.5px solid #e5e5e5; border-radius:50px;
+            padding:10px 16px; font-size:.84rem; outline:none;
+            font-family:'Poppins',sans-serif; transition:border .2s;
+        }
+        .bot-input input:focus { border-color:var(--primary); }
+        .bot-input button {
+            width:42px; height:42px; border-radius:50%;
+            background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; border:none; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:all .25s; flex-shrink:0;
+        }
+        .bot-input button:hover { transform:scale(1.08); }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background:linear-gradient(135deg, var(--dark), #241408);
+            color:#cfcfcf; padding:60px 0 24px; position:relative;
+        }
+        footer:before {
+            content:''; position:absolute; top:0; left:0;
+            width:100%; height:5px;
+            background:linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+        footer h5 { color:var(--accent); margin-bottom:18px; font-size:1.02rem; }
+        footer a { color:#cfcfcf; text-decoration:none; transition:all .25s; font-size:.9rem; cursor:pointer; }
+        footer a:hover { color:var(--accent); }
+        footer ul li { margin-bottom:9px; }
+        .social-icons { display:flex; gap:10px; margin-top:16px; }
+        .social-icons a {
+            width:42px; height:42px; border-radius:50%;
+            background:rgba(255,255,255,.08);
+            display:flex; align-items:center; justify-content:center;
+            color:white; transition:all .3s;
+        }
+        .social-icons a:hover { background:var(--primary); transform:translateY(-4px); color:white; }
+        .copyright {
+            border-top:1px solid rgba(255,255,255,.1);
+            padding-top:22px; margin-top:44px; text-align:center; font-size:.85rem;
+        }
+        .developer { color:var(--accent); font-weight:600; margin-top:4px; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 991px) {
+            .brand-text .main { font-size:1.2rem; }
+            .hero { background-attachment:scroll; }
+            .cart-btn { margin-left:0; margin-top:10px; width:100%; justify-content:center; }
+            .combo-banner { padding:30px 24px; text-align:center; }
+        }
+        @media (max-width: 768px) {
+            .section { padding:56px 0; }
+            .hero-stats { gap:20px; }
+            .stat-num { font-size:1.4rem; }
+            .cart-drawer { max-width:100%; }
+            .location-info { padding:26px; }
+            .bot-window { bottom:90px; right:16px; height:480px; }
+            .bot-float { bottom:90px; right:16px; width:58px; height:58px; font-size:1.5rem; }
+            .whatsapp-float { width:54px; height:54px; font-size:26px; bottom:22px; right:16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PRELOADER ================= -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">N</div>
+        <div class="preloader-text">Nation Nutritionist Nush</div>
+        <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+        <div class="preloader-percent" id="preloaderPercent">0%</div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container">
+            <a class="brand-wrap" href="#" onclick="navigateTo('home'); return false;">
+                <div class="brand-logo">N</div>
+                <div class="brand-text">
+                    <div class="top">Nation Nutritionist</div>
+                    <div class="main">NUS<span>H</span></div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#" data-page="home" onclick="navigateTo('home'); return false;">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="menu" onclick="navigateTo('menu'); return false;">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="location" onclick="navigateTo('location'); return false;">Location</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="about" onclick="navigateTo('about'); return false;">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-page="contact" onclick="navigateTo('contact'); return false;">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="cart-btn" onclick="openCart()">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>My Order</span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE CONTAINER ================= -->
+    <div class="page-container">
+
+        <!-- ========== HOME PAGE ========== -->
+        <div class="page active" id="page-home">
+            <section class="hero">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="hero-badge"><i class="fas fa-fire"></i> Township Kota Specialists</div>
+                            <h1 class="hero-title">
+                                Holiday Mood =
+                                <span class="line-orange">Kota Mood!</span>
+                                <span class="line-green">Eat Smart. Live Nush.</span>
+                            </h1>
+                            <p class="hero-sub">
+                                Fresh, stacked, and loaded daily in Ka Shikundu Xifaxani. Order online,
+                                pick up, or get it delivered to your door for just <strong style="color:var(--accent)">R10</strong>.
+                            </p>
+                            <div class="hero-actions">
+                                <a href="#" class="btn-primary-x" onclick="navigateTo('menu'); return false;">
+                                    <i class="fas fa-utensils"></i> Order Now
+                                </a>
+                                <a href="https://wa.me/27694676438?text=Hello%20Nush!%20I%20would%20like%20to%20place%20an%20order."
+                                   target="_blank" class="btn-ghost-x">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp Us
+                                </a>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="stat-item"><span class="stat-num">R20</span><span class="stat-label">Starting Price</span></div>
+                                <div class="stat-item"><span class="stat-num">R10</span><span class="stat-label">Delivery Flat</span></div>
+                                <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Fresh Daily</span></div>
+                                <div class="stat-item"><span class="stat-num">7 Days</span><span class="stat-label">Open Weekly</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-alt">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-tag">Why Nush</span>
+                        <h2 class="section-title">The Nush Difference</h2>
+                        <p class="section-desc">Every Kota is built fresh, loaded generously, and priced for the community.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                                <h4>Fresh & Stacked Daily</h4>
+                                <p>Made to order with the finest local ingredients.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+                                <h4>R10 Flat Delivery</h4>
+                                <p>Hot, fresh, and at your door for one flat fee.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+                                <h4>Township-Friendly Prices</h4>
+                                <p>Premium taste without premium prices.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                                <h4>Fast WhatsApp Ordering</h4>
+                                <p>Build your order and send it straight to our WhatsApp.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-5">
+                        <a href="#" class="btn-primary-x" onclick="navigateTo('menu'); return false;">
+                            <i class="fas fa-utensils"></i> View Full Menu
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-tag">Simple Process</span>
+                        <h2 class="section-title">How It Works</h2>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="step-card">
+                                <div class="step-num">1</div>
+                                <h5>Pick Your Meals</h5>
+                                <p>Browse the menu and add Kotas, Chips, or Combos to your order bag.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="step-card">
+                                <div class="step-num">2</div>
+                                <h5>Choose Pickup or Delivery</h5>
+                                <p>Collect in Ka Shikundu Xifaxani for free, or get it delivered for R10.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="step-card">
+                                <div class="step-num">3</div>
+                                <h5>Send Order on WhatsApp</h5>
+                                <p>We receive your full order, confirm, and start stacking fresh.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== MENU PAGE ========== -->
+        <div class="page" id="page-menu">
+            <section class="section" style="padding-top:50px;">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-tag">Our Menu</span>
+                        <h2 class="section-title">Kota & Chips Menu</h2>
+                        <p class="section-desc">Tap "Add" to build your order. Choose from our legendary Kotas and crispy chips.</p>
+                    </div>
+
+                    <div class="menu-toolbar">
+                        <div class="filter-pills" id="filterPills">
+                            <button class="pill active" data-filter="all"><i class="fas fa-border-all"></i> All</button>
+                            <button class="pill" data-filter="kota"><i class="fas fa-hamburger"></i> Kotas</button>
+                            <button class="pill" data-filter="chips"><i class="fas fa-french-fries"></i> Chips</button>
+                            <button class="pill" data-filter="combo"><i class="fas fa-star"></i> Combos</button>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search menu...">
+                        </div>
+                    </div>
+
+                    <div class="row g-4" id="menuGrid"></div>
+                    <div class="text-center mt-5" id="noResults" style="display:none;">
+                        <i class="fas fa-search fa-2x text-muted mb-3"></i>
+                        <h5>No items found</h5>
+                        <p class="text-muted">Try a different search or category.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section pt-0">
+                <div class="container">
+                    <div class="combo-banner">
+                        <div class="row align-items-center">
+                            <div class="col-lg-7">
+                                <span class="hero-badge" style="margin-bottom:14px;"><i class="fas fa-gift"></i> Holiday Special</span>
+                                <h3>Ultimate Holiday Combo</h3>
+                                <p class="mb-3">1 x Ultimate Kota (Full Russian, Egg, Cheese) + 1 x Medium Chips + 1 x Cold Drink.</p>
+                                <button class="btn-primary-x" onclick="addComboToCart()">
+                                    <i class="fas fa-cart-plus"></i> Add Combo to Order
+                                </button>
+                            </div>
+                            <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                                <div class="combo-price-badge"><small>Only</small> R65</div>
+                                <p class="mt-2 mb-0" style="font-size:.82rem; opacity:.7;">Save R10 vs buying separately</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== LOCATION PAGE ========== -->
+        <div class="page" id="page-location">
+            <section class="section" style="padding-top:50px;">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-tag">Find Us</span>
+                        <h2 class="section-title">Our Location</h2>
+                        <p class="section-desc">Come through to Ka Shikundu Xifaxani, near Malayi. We're open daily.</p>
+                    </div>
+                    <div class="row g-0 location-wrap">
+                        <div class="col-lg-7">
+                            <iframe class="map-embed"
+                                src="https://www.google.com/maps?q=Ka%20Shikundu%20Xifaxani%20near%20Malayi%2C%20Limpopo%2C%20South%20Africa&output=embed"
+                                allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="location-info">
+                                <h3 class="mb-3" style="font-size:1.4rem;">Nation Nutritionist Nush</h3>
+                                <div class="loc-row">
+                                    <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                    <div>
+                                        <h6>Address</h6>
+                                        <p>Ka Shikundu Xifaxani, near Malayi, Limpopo, South Africa</p>
+                                    </div>
+                                </div>
+                                <div class="loc-row">
+                                    <div class="loc-icon"><i class="fas fa-clock"></i></div>
+                                    <div>
+                                        <h6>Opening Hours</h6>
+                                        <p>Open Daily · Holiday Orders Welcome</p>
+                                    </div>
+                                </div>
+                                <div class="loc-row">
+                                    <div class="loc-icon"><i class="fab fa-whatsapp"></i></div>
+                                    <div>
+                                        <h6>Contact Numbers</h6>
+                                        <p>069 467 6438 · 060 522 2169 · 067 099 4251</p>
+                                    </div>
+                                </div>
+                                <div class="loc-row">
+                                    <div class="loc-icon"><i class="fas fa-truck"></i></div>
+                                    <div>
+                                        <h6>Delivery Zone</h6>
+                                        <p>Local delivery available — flat R10 transport fee.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 mt-3 flex-wrap">
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Ka+Shikundu+Xifaxani+near+Malayi"
+                                       target="_blank" class="btn-primary-x" style="padding:11px 22px; font-size:.82rem;">
+                                        <i class="fas fa-directions"></i> Get Directions
+                                    </a>
+                                    <a href="https://wa.me/27694676438?text=Hello%20Nush!%20I%20need%20directions%20to%20your%20location."
+                                       target="_blank" class="btn-ghost-x" style="padding:11px 22px; font-size:.82rem; color:var(--dark); border-color:var(--primary);">
+                                        <i class="fab fa-whatsapp"></i> Ask on WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== ABOUT PAGE ========== -->
+        <div class="page" id="page-about">
+            <section class="section" style="padding-top:50px;">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-tag">Our Story</span>
+                        <h2 class="section-title">About Nation Nutritionist Nush</h2>
+                    </div>
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+                                 class="img-fluid rounded-4 shadow-lg" alt="Township Food">
+                        </div>
+                        <div class="col-lg-6">
+                            <h3 class="text-orange mb-3">Born In The Township, Built For The Community</h3>
+                            <p>Nation Nutritionist Nush started with one goal — serve the ultimate township Kota at a price everyone can afford. Based in Ka Shikundu Xifaxani, we've become the go-to spot for fresh, loaded, stacked meals.</p>
+                            <p>Every Kota is built to order. We use fresh bread, quality Russian sausages, crispy chips, and our signature atchar.</p>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-2"><i class="fas fa-check-circle text-green me-2"></i> Fresh ingredients sourced daily</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-green me-2"></i> Generous portions at affordable prices</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-green me-2"></i> Fast WhatsApp ordering and delivery</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-green me-2"></i> Holiday and bulk orders welcome</li>
+                            </ul>
+                            <a href="#" class="btn-primary-x mt-3" onclick="navigateTo('menu'); return false;">
+                                <i class="fas fa-utensils"></i> Explore The Menu
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="section-head mt-5">
+                        <span class="section-tag">Reviews</span>
+                        <h2 class="section-title">What The Community Says</h2>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="testimonial-card">
+                                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <p>"The Ultimate Kota is insane! Loaded with everything and the chips were still crispy."</p>
+                                <div class="reviewer">
+                                    <div class="reviewer-avatar">TM</div>
+                                    <div><strong>Thabo M.</strong><span>Verified Customer</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="testimonial-card">
+                                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <p>"Best prices in the area. R20 for a classic Kota that actually fills you up."</p>
+                                <div class="reviewer">
+                                    <div class="reviewer-avatar">LN</div>
+                                    <div><strong>Lerato N.</strong><span>Verified Customer</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="testimonial-card">
+                                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                                <p>"Ordering on WhatsApp is so easy. Nush confirmed in minutes."</p>
+                                <div class="reviewer">
+                                    <div class="reviewer-avatar">SK</div>
+                                    <div><strong>Sipho K.</strong><span>Verified Customer</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== CONTACT PAGE ========== -->
+        <div class="page" id="page-contact">
+            <section class="section section-alt" style="padding-top:50px;">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-tag">Get In Touch</span>
+                        <h2 class="section-title">Contact Us</h2>
+                        <p class="section-desc">Need help with an order or a bulk holiday request? Reach out directly.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="loc-row">
+                                <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div><h6>Location</h6><p>Ka Shikundu Xifaxani, near Malayi</p></div>
+                            </div>
+                            <div class="loc-row">
+                                <div class="loc-icon"><i class="fab fa-whatsapp"></i></div>
+                                <div><h6>WhatsApp / Call</h6><p>069 467 6438 · 060 522 2169 · 067 099 4251</p></div>
+                            </div>
+                            <div class="loc-row">
+                                <div class="loc-icon"><i class="fas fa-clock"></i></div>
+                                <div><h6>Hours</h6><p>Open Daily · Holiday Orders Welcome</p></div>
+                            </div>
+                            <div class="loc-row">
+                                <div class="loc-icon"><i class="fas fa-truck"></i></div>
+                                <div><h6>Delivery</h6><p>Available locally for a flat R10 transport fee.</p></div>
+                            </div>
+                            <a href="https://wa.me/27694676438?text=Hello%20Nush!%20I%20have%20a%20question."
+                               target="_blank" class="btn-primary-x mt-3 w-100 justify-content-center">
+                                <i class="fab fa-whatsapp"></i> Chat With Us
+                            </a>
+                        </div>
+                        <div class="col-lg-7">
+                            <div style="background:white; padding:32px; border-radius:22px; box-shadow:var(--shadow); border-top:5px solid var(--secondary);">
+                                <h4 class="mb-4">Send A Message</h4>
+                                <form id="contactForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold" style="font-size:.85rem;">Full Name *</label>
+                                            <input type="text" class="form-control" id="cName" required placeholder="Your name" style="border-radius:12px; padding:12px;">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold" style="font-size:.85rem;">Phone *</label>
+                                            <input type="tel" class="form-control" id="cPhone" required placeholder="Your number" style="border-radius:12px; padding:12px;">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold" style="font-size:.85rem;">Message *</label>
+                                            <textarea class="form-control" id="cMessage" rows="4" required placeholder="Tell us how we can help..." style="border-radius:12px; padding:12px;"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="button" class="btn-primary-x w-100 justify-content-center" onclick="sendContactToWhatsApp()">
+                                                <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div><!-- /page-container -->
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="brand-wrap mb-3">
+                        <div class="brand-logo" style="width:48px; height:48px; font-size:1.4rem;">N</div>
+                        <div class="brand-text">
+                            <div class="top">Nation Nutritionist</div>
+                            <div class="main" style="color:white;">NUS<span>H</span></div>
+                        </div>
+                    </div>
+                    <p style="font-size:.88rem; line-height:1.7;">Township Kota specialists serving Ka Shikundu Xifaxani with fresh, stacked, and affordable meals. Eat Smart. Live Nush.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/27694676438" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="navigateTo('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('menu'); return false;">Menu</a></li>
+                        <li><a href="#" onclick="navigateTo('location'); return false;">Location</a></li>
+                        <li><a href="#" onclick="navigateTo('about'); return false;">About</a></li>
+                        <li><a href="#" onclick="navigateTo('contact'); return false;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone me-2 text-orange"></i> 069 467 6438</li>
+                        <li><i class="fas fa-phone me-2 text-orange"></i> 060 522 2169</li>
+                        <li><i class="fas fa-phone me-2 text-orange"></i> 067 099 4251</li>
+                        <li><i class="fas fa-map-marker-alt me-2 text-orange"></i> Ka Shikundu Xifaxani</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Order Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2 text-green"></i> Takeaway Available</li>
+                        <li><i class="fas fa-check me-2 text-green"></i> Delivery: R10 Flat</li>
+                        <li><i class="fas fa-check me-2 text-green"></i> Holiday Orders Welcome</li>
+                        <li><i class="fas fa-check me-2 text-green"></i> Open Daily</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Nation Nutritionist Nush. All Rights Reserved. | Eat Smart. Live Nush.</p>
+                <p class="developer">Developed by Shivambu Shaun</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING WHATSAPP ================= -->
+    <a href="https://wa.me/27694676438?text=Hello%20Nush!%20I%20would%20like%20to%20place%20an%20order."
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ================= ASSISTANT BOT FLOAT ================= -->
+    <div class="bot-float" id="botFloat" onclick="toggleBot()" title="Chat with NushBot">
+        <i class="fas fa-robot"></i>
+        <span class="bot-dot"></span>
+    </div>
+
+    <!-- ================= ASSISTANT BOT WINDOW ================= -->
+    <div class="bot-window" id="botWindow">
+        <div class="bot-header">
+            <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+            <div class="bot-header-info">
+                <h6>NushBot</h6>
+                <span>Online · Ready to help</span>
+            </div>
+            <button class="bot-close" onclick="toggleBot()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="bot-messages" id="botMessages"></div>
+        <div class="bot-quick" id="botQuick">
+            <button onclick="quickAsk('menu')">Menu</button>
+            <button onclick="quickAsk('delivery')">Delivery</button>
+            <button onclick="quickAsk('location')">Location</button>
+            <button onclick="quickAsk('prices')">Prices</button>
+            <button onclick="quickAsk('combo')">Combo</button>
+            <button onclick="quickAsk('hours')">Hours</button>
+            <button onclick="quickAsk('order')">How to order</button>
+        </div>
+        <div class="bot-input">
+            <input type="text" id="botInput" placeholder="Ask NushBot anything..." onkeydown="if(event.key==='Enter') sendBotMessage()">
+            <button onclick="sendBotMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= CART DRAWER ================= -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Your Order">
+        <div class="cart-header">
+            <h4><i class="fas fa-shopping-bag"></i> Your Order</h4>
+            <button class="cart-close" onclick="closeCart()" aria-label="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <h5>Your order is empty</h5>
+                <p style="font-size:.85rem;">Add a Kota or Chips to get started.</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="fulfilment-toggle">
+                <button id="btnPickup" class="active" onclick="setFulfilment('pickup')">
+                    <i class="fas fa-store"></i> Pickup
+                </button>
+                <button id="btnDelivery" onclick="setFulfilment('delivery')">
+                    <i class="fas fa-truck"></i> Delivery (R10)
+                </button>
+            </div>
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <span id="subtotalAmount">R0</span>
+            </div>
+            <div class="cart-summary-row" id="deliveryRow" style="display:none;">
+                <span>Delivery / Transport</span>
+                <span>R10</span>
+            </div>
+            <div class="cart-summary-row total">
+                <span>Total</span>
+                <span class="amount" id="totalAmount">R0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Send Order via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= TOAST CONTAINER ================= -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ================= MENU MODAL ================= -->
+    <div class="modal fade" id="itemModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="itemModalTitle">Item Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <img id="itemModalImg" src="" class="img-fluid rounded-4" alt="Item">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="itemModalName" class="mb-2"></h4>
+                            <div class="stars mb-2" style="color:var(--accent);">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p id="itemModalDesc" class="text-muted" style="font-size:.9rem;"></p>
+                            <p class="mb-1"><strong>Price:</strong> <span id="itemModalPrice" class="text-orange fs-4"></span></p>
+                            <p class="mb-3" style="font-size:.82rem; color:var(--muted);"><i class="fas fa-clock me-1"></i> Prepared fresh on order</p>
+                            <button class="btn-primary-x w-100 justify-content-center" id="itemModalAddBtn">
+                                <i class="fas fa-cart-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =====================================================
+           PRELOADER
+        ===================================================== */
+        (function runPreloader() {
+            const fill = document.getElementById('preloaderFill');
+            const pct = document.getElementById('preloaderPercent');
+            const preloader = document.getElementById('preloader');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 12 + 4;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => preloader.classList.add('hidden'), 350);
+                }
+                fill.style.width = Math.min(100, progress) + '%';
+                pct.textContent = Math.min(100, Math.floor(progress)) + '%';
+            }, 110);
+        })();
+
+        /* =====================================================
+           DATA
+        ===================================================== */
+        const MENU = [
+            { id:1, name:"Kota Classic", category:"kota", price:20, badge:"Best Seller", badgeClass:"", image:"https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=800&q=80", description:"Bread, Viena, Chips, Atchar, Polony. The classic township staple." },
+            { id:2, name:"Kota Viena", category:"kota", price:30, badge:"", badgeClass:"", image:"https://images.unsplash.com/photo-1621852004158-f3bc188ace2d?auto=format&fit=crop&w=800&q=80", description:"Bread, Half Russian, Chips, Atchar, Viena, Polony Cheese." },
+            { id:3, name:"Kota Russian", category:"kota", price:35, badge:"Popular", badgeClass:"green", image:"https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80", description:"Bread, Full Russian, Chips, Atchar, Viena, Polony Cheese." },
+            { id:4, name:"Kota Full Russian", category:"kota", price:40, badge:"Loaded", badgeClass:"gold", image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80", description:"Bread, Full Russian, Chips, Atchar, Viena, Polony, Cheese, Egg." },
+            { id:5, name:"Kota Burger Patty", category:"kota", price:40, badge:"Ultimate", badgeClass:"", image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80", description:"Bread, Full Russian, Chips, Atchar, Viena, Polony, Cheese, Burger Patty." },
+            { id:6, name:"Chips Small", category:"chips", price:15, badge:"", badgeClass:"", image:"https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80", description:"Crispy golden chips, small portion." },
+            { id:7, name:"Chips Medium", category:"chips", price:20, badge:"", badgeClass:"", image:"https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80", description:"Crispy golden chips, medium portion." },
+            { id:8, name:"Chips Large", category:"chips", price:30, badge:"Value", badgeClass:"green", image:"https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80", description:"Crispy golden chips, large portion." },
+            { id:9, name:"Chips Extra Large", category:"chips", price:40, badge:"", badgeClass:"", image:"https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80", description:"Crispy golden chips, extra large portion." },
+            { id:10, name:"Ultimate Holiday Combo", category:"combo", price:65, badge:"Save R10", badgeClass:"gold", image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80", description:"1 x Ultimate Kota + 1 x Medium Chips + 1 x Cold Drink." }
+        ];
+
+        let cart = [];
+        let fulfilment = 'pickup';
+        const DELIVERY_FEE = 10;
+        let activeFilter = 'all';
+        let searchTerm = '';
+
+        /* =====================================================
+           PAGE NAVIGATION
+        ===================================================== */
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+                // restart animation
+                target.style.animation = 'none';
+                void target.offsetWidth;
+                target.style.animation = '';
+            }
+
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.toggle('active', l.dataset.page === pageId);
+            });
+
+            // close mobile menu
+            const nav = document.getElementById('navMenu');
+            if (nav.classList.contains('show')) {
+                bootstrap.Collapse.getInstance(nav)?.hide();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================
+           MENU RENDERING
+        ===================================================== */
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const noResults = document.getElementById('noResults');
+            if (!grid) return;
+
+            let items = MENU.slice();
+            if (activeFilter !== 'all') items = items.filter(i => i.category === activeFilter);
+            if (searchTerm.trim()) {
+                const q = searchTerm.toLowerCase();
+                items = items.filter(i =>
+                    i.name.toLowerCase().includes(q) ||
+                    i.description.toLowerCase().includes(q)
+                );
+            }
+
+            grid.innerHTML = '';
+            if (items.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            noResults.style.display = 'none';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'col-md-6 col-lg-4';
+                card.innerHTML = `
+                    <div class="menu-card">
+                        <div class="img-wrap">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy">
+                            ${item.badge ? `<span class="badge-tag ${item.badgeClass}">${item.badge}</span>` : ''}
+                        </div>
+                        <div class="card-body">
+                            <h5>${item.name}</h5>
+                            <p class="desc">${item.description}</p>
+                            <div class="price-row">
+                                <div class="price">R${item.price}<small>per serving</small></div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm" style="border:2px solid var(--primary); color:var(--primary); border-radius:50px; font-weight:700; padding:8px 12px;"
+                                        onclick="openItemModal(${item.id})" title="View details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="add-btn" onclick="addToCart(${item.id})">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* =====================================================
+           FILTERS & SEARCH
+        ===================================================== */
+        document.getElementById('filterPills').addEventListener('click', e => {
+            const btn = e.target.closest('.pill');
+            if (!btn) return;
+            document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter;
+            renderMenu();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+            searchTerm = e.target.value;
+            renderMenu();
+        });
+
+        /* =====================================================
+           CART LOGIC
+        ===================================================== */
+        function addToCart(id) {
+            const item = MENU.find(i => i.id === id);
+            if (!item) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...item, qty: 1 });
+            updateCartUI(true);
+            showToast(`${item.name} added to your order`);
+        }
+
+        function addComboToCart() {
+            const combo = MENU.find(i => i.id === 10);
+            if (!combo) return;
+            const existing = cart.find(c => c.id === combo.id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...combo, qty: 1 });
+            updateCartUI(true);
+            showToast('Ultimate Holiday Combo added!');
+            openCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) removeFromCart(id);
+            else updateCartUI();
+        }
+
+        function getSubtotal() {
+            return cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+        }
+
+        function getTotal() {
+            const sub = getSubtotal();
+            return fulfilment === 'delivery' ? sub + DELIVERY_FEE : sub;
+        }
+
+        function updateCartUI(bump = false) {
+            const count = cart.reduce((s, c) => s + c.qty, 0);
+            const countEl = document.getElementById('cartCount');
+            countEl.textContent = count;
+            if (bump) {
+                countEl.classList.add('bump');
+                setTimeout(() => countEl.classList.remove('bump'), 300);
+            }
+
+            const container = document.getElementById('cartItems');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-basket"></i>
+                        <h5>Your order is empty</h5>
+                        <p style="font-size:.85rem;">Add a Kota or Chips to get started.</p>
+                    </div>
+                `;
+                footer.style.display = 'none';
+                return;
+            }
+
+            footer.style.display = 'block';
+            container.innerHTML = '';
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h6>${item.name}</h6>
+                        <span class="unit">R${item.price} each</span>
+                        <div class="qty-control">
+                            <button onclick="changeQty(${item.id}, -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-right">
+                        <div class="line-total">R${item.price * item.qty}</div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            document.getElementById('subtotalAmount').textContent = `R${getSubtotal()}`;
+            document.getElementById('deliveryRow').style.display = fulfilment === 'delivery' ? 'flex' : 'none';
+            document.getElementById('totalAmount').textContent = `R${getTotal()}`;
+        }
+
+        function setFulfilment(mode) {
+            fulfilment = mode;
+            document.getElementById('btnPickup').classList.toggle('active', mode === 'pickup');
+            document.getElementById('btnDelivery').classList.toggle('active', mode === 'delivery');
+            updateCartUI();
+        }
+
+        function openCart() {
+            document.getElementById('cartOverlay').classList.add('open');
+            document.getElementById('cartDrawer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.remove('open');
+            document.getElementById('cartDrawer').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        /* =====================================================
+           WHATSAPP CHECKOUT
+        ===================================================== */
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            let msg = 'Hello Nush! I would like to place an order.%0A%0A';
+            msg += '*ORDER DETAILS*%0A';
+            cart.forEach(item => {
+                msg += `• ${item.qty} x ${item.name} = R${item.price * item.qty}%0A`;
+            });
+            msg += `%0A*Subtotal:* R${getSubtotal()}%0A`;
+            if (fulfilment === 'delivery') msg += `*Delivery / Transport:* R${DELIVERY_FEE}%0A`;
+            else msg += `*Fulfilment:* Pickup%0A`;
+            msg += `*TOTAL:* R${getTotal()}%0A%0A`;
+            msg += `*Collection / Delivery:* ` +
+                   (fulfilment === 'delivery' ? 'Delivery (Ka Shikundu Xifaxani area)' : 'Pickup at Ka Shikundu Xifaxani, near Malayi') +
+                   `%0A%0APlease confirm my order and let me know the estimated time. Thank you!`;
+
+            window.open(`https://wa.me/27694676438?text=${msg}`, '_blank');
+        }
+
+        /* =====================================================
+           CONTACT FORM → WHATSAPP
+        ===================================================== */
+        function sendContactToWhatsApp() {
+            const name = document.getElementById('cName').value.trim();
+            const phone = document.getElementById('cPhone').value.trim();
+            const message = document.getElementById('cMessage').value.trim();
+            if (!name || !phone || !message) {
+                showToast('Please fill in all fields');
+                return;
+            }
+            let msg = `Hello Nush!%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Message:* ${message}`;
+            window.open(`https://wa.me/27694676438?text=${msg}`, '_blank');
+        }
+
+        /* =====================================================
+           ITEM MODAL
+        ===================================================== */
+        let modalItemId = null;
+        function openItemModal(id) {
+            const item = MENU.find(i => i.id === id);
+            if (!item) return;
+            modalItemId = id;
+            document.getElementById('itemModalTitle').textContent = item.name;
+            document.getElementById('itemModalImg').src = item.image;
+            document.getElementById('itemModalName').textContent = item.name;
+            document.getElementById('itemModalDesc').textContent = item.description;
+            document.getElementById('itemModalPrice').textContent = `R${item.price}`;
+            new bootstrap.Modal(document.getElementById('itemModal')).show();
+        }
+
+        document.getElementById('itemModalAddBtn').addEventListener('click', () => {
+            if (modalItemId) {
+                addToCart(modalItemId);
+                bootstrap.Modal.getInstance(document.getElementById('itemModal')).hide();
+            }
+        });
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-x';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-30px)';
+                toast.style.transition = 'all .4s';
+                setTimeout(() => toast.remove(), 400);
+            }, 2600);
+        }
+
+        /* =====================================================
+           SCROLL NAVBAR
+        ===================================================== */
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+        }, { passive: true });
+
+        /* =====================================================
+           ASSISTANT BOT — NUSHBOT
+        ===================================================== */
+        const BOT_KNOWLEDGE = {
+            greeting: [
+                "Hey! 👋 I'm NushBot, your food assistant. Ask me about our menu, prices, delivery, location, or how to order.",
+                "Welcome to Nation Nutritionist Nush! 🍔 I can help with menu items, prices, delivery (R10), hours, or placing an order.",
+                "Hi there! 😊 I'm trained on everything Nush. What can I help you with — Kotas, Chips, delivery, or location?"
+            ],
+            menu: [
+                "Here's our full menu 👇<ul class='bot-list'><li><strong>Kota Classic</strong> — R20</li><li><strong>Kota Viena</strong> — R30</li><li><strong>Kota Russian</strong> — R35</li><li><strong>Kota Full Russian</strong> — R40</li><li><strong>Kota Burger Patty</strong> — R40</li><li><strong>Chips</strong> — Small R15, Medium R20, Large R30, Extra Large R40</li><li><strong>Ultimate Holiday Combo</strong> — R65</li></ul>",
+                "Our menu is split into <strong>Kotas</strong> (R20–R40) and <strong>Chips</strong> (R15–R40). We also have an <strong>Ultimate Holiday Combo</strong> at R65. Tap the Menu tab to add items!"
+            ],
+            prices: [
+                "Here are our prices 💰<ul class='bot-list'><li>Kota Classic — <strong>R20</strong></li><li>Kota Viena — <strong>R30</strong></li><li>Kota Russian — <strong>R35</strong></li><li>Kota Full Russian — <strong>R40</strong></li><li>Kota Burger Patty — <strong>R40</strong></li><li>Chips Small — <strong>R15</strong></li><li>Chips Medium — <strong>R20</strong></li><li>Chips Large — <strong>R30</strong></li><li>Chips Extra Large — <strong>R40</strong></li><li>Ultimate Holiday Combo — <strong>R65</strong></li></ul>",
+                "Kotas start at R20, Chips at R15, and the Ultimate Combo is R65. Delivery is a flat R10."
+            ],
+            delivery: [
+                "Yes! We deliver locally for a flat <strong>R10 transport fee</strong> 🚚. Choose <em>Delivery (R10)</em> in your order bag, and the fee is added automatically.",
+                "Delivery is available in the Ka Shikundu Xifaxani area for just <strong>R10</strong>. You can also pick up for free near Malayi."
+            ],
+            location: [
+                "We're at <strong>Ka Shikundu Xifaxani, near Malayi</strong> 📍 (Limpopo, South Africa). Tap the Location tab for the map and directions.",
+                "Find us at Ka Shikundu Xifaxani, near Malayi. Open daily — use the Location page for the map."
+            ],
+            hours: [
+                "We're <strong>open daily</strong> 🕒 and holiday orders are welcome! For exact times, WhatsApp us at 069 467 6438.",
+                "Open 7 days a week. Holiday orders are welcome — just send us a WhatsApp."
+            ],
+            contact: [
+                "Reach us on WhatsApp or call: <strong>069 467 6438</strong>, <strong>060 522 2169</strong>, or <strong>067 099 4251</strong> 📞",
+                "Our numbers: 069 467 6438 · 060 522 2169 · 067 099 4251. Tap the floating WhatsApp button to chat instantly."
+            ],
+            order: [
+                "Ordering is easy 🛒<ul class='bot-list'><li>1. Open the <strong>Menu</strong> tab and tap <strong>Add</strong>.</li><li>2. Open <strong>My Order</strong> and choose Pickup or Delivery (R10).</li><li>3. Tap <strong>Send Order via WhatsApp</strong> — we confirm in minutes!</li></ul>",
+                "Add items to your order bag, choose pickup or delivery, then send the order to our WhatsApp."
+            ],
+            combo: [
+                "Our <strong>Ultimate Holiday Combo</strong> is R65 🎁 — 1 x Ultimate Kota + 1 x Medium Chips + 1 x Cold Drink. Tap the Combo banner on the Menu page to add it!",
+                "The Ultimate Holiday Combo (R65) includes an Ultimate Kota, Medium Chips, and a Cold Drink."
+            ],
+            payment: [
+                "We accept cash on pickup/delivery and can arrange payment details on WhatsApp.",
+                "Payment is arranged on confirmation via WhatsApp — cash or EFT can be discussed."
+            ],
+            thanks: [
+                "You're welcome! 😊 Enjoy your Kota — Eat Smart. Live Nush!",
+                "Happy to help! Let me know if you need anything else."
+            ],
+            fallback: [
+                "I'm not sure about that one 🤔 — but I can help with menu, prices, delivery (R10), location, hours, contact numbers, combos, or how to order. Try a quick button below!",
+                "Hmm, I didn't catch that. Ask me about our menu, prices, delivery, location, or how to order.",
+                "I'm still learning that topic! For anything specific, WhatsApp us at 069 467 6438."
+            ]
+        };
+
+        let botOpen = false;
+        let botGreeted = false;
+
+        function toggleBot() {
+            botOpen = !botOpen;
+            const win = document.getElementById('botWindow');
+            const flt = document.getElementById('botFloat');
+            win.classList.toggle('open', botOpen);
+            flt.style.display = botOpen ? 'none' : 'flex';
+            if (botOpen && !botGreeted) {
+                botGreeted = true;
+                addBotMessage(pickRandom(BOT_KNOWLEDGE.greeting), 'bot', true);
+            }
+            if (botOpen) setTimeout(() => document.getElementById('botInput').focus(), 350);
+        }
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function addBotMessage(html, sender = 'bot', withTyping = false) {
+            const container = document.getElementById('botMessages');
+            if (withTyping) {
+                const typing = document.createElement('div');
+                typing.className = 'bot-typing';
+                typing.innerHTML = '<span></span><span></span><span></span>';
+                container.appendChild(typing);
+                container.scrollTop = container.scrollHeight;
+                setTimeout(() => {
+                    typing.remove();
+                    const msg = document.createElement('div');
+                    msg.className = `bot-msg ${sender}`;
+                    msg.innerHTML = html;
+                    container.appendChild(msg);
+                    container.scrollTop = container.scrollHeight;
+                }, 650);
+            } else {
+                const msg = document.createElement('div');
+                msg.className = `bot-msg ${sender}`;
+                msg.innerHTML = html;
+                container.appendChild(msg);
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        function classifyIntent(text) {
+            const t = text.toLowerCase();
+            if (/(hi|hello|hey|good\s?(morning|afternoon|evening)|howzit|hola)/.test(t)) return 'greeting';
+            if (/(menu|what do you (have|sell)|food|kota|kotas|chips|options)/.test(t)) return 'menu';
+            if (/(price|prices|cost|how much|rand|r\d+)/.test(t)) return 'prices';
+            if (/(deliver|delivery|transport|drop|bring|r10|fee)/.test(t)) return 'delivery';
+            if (/(where|location|address|find|direction|map|malayi|xifaxani|shikundu)/.test(t)) return 'location';
+            if (/(hour|open|close|time|when|holiday)/.test(t)) return 'hours';
+            if (/(contact|number|phone|call|whatsapp|reach)/.test(t)) return 'contact';
+            if (/(order|buy|how to|checkout|bag|cart)/.test(t)) return 'order';
+            if (/(combo|special|deal|holiday combo|save)/.test(t)) return 'combo';
+            if (/(pay|payment|cash|eft|card)/.test(t)) return 'payment';
+            if (/(thank|thanks|thanx|dankie|enx|awesome|great)/.test(t)) return 'thanks';
+            return 'fallback';
+        }
+
+        function sendBotMessage() {
+            const input = document.getElementById('botInput');
+            const text = input.value.trim();
+            if (!text) return;
+            addBotMessage(text, 'user');
+            input.value = '';
+            const intent = classifyIntent(text);
+            addBotMessage(pickRandom(BOT_KNOWLEDGE[intent]), 'bot', true);
+        }
+
+        function quickAsk(topic) {
+            addBotMessage(topic.charAt(0).toUpperCase() + topic.slice(1), 'user');
+            const intent = topic === 'prices' ? 'prices' : topic;
+            addBotMessage(pickRandom(BOT_KNOWLEDGE[intent]), 'bot', true);
+        }
+
+        /* =====================================================
+           INIT
+        ===================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
